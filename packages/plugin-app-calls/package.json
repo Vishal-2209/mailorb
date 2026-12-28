@@ -1,0 +1,50 @@
+{
+	"name": "@mailorb/plugin-app-calls",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./pages": "./src/pages.tsx"
+	},
+	"mailstorm": {
+		"id": "app-calls",
+		"name": "Callorb",
+		"description": "Callorb instant voice and video meeting rooms linked to calendar events.",
+		"kind": "app",
+		"legacy": false,
+		"requires": {},
+		"uses": {},
+		"mailstorm": ">=0.5.0",
+		"capabilities": [],
+		"tables": [
+			"meeting_links"
+		],
+		"app": {
+			"href": "/calls",
+			"labelKey": "videoCalls.title",
+			"menu": true,
+			"order": 60,
+			"routes": [
+				"calls"
+			],
+			"pages": [
+				"/calls"
+			],
+			"icon": "icon.webp"
+		},
+		"sdk": "^1.0.0",
+		"isolated": true,
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-app-calls"
+	}
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Support
+    url: mailto:support@va7.dev
+    about: Questions or support for Mailorb & Orb Suite
+  - name: Security Vulnerability
+    url: https://github.com/Vishal-2209/mailorb/security/advisories/new
+    about: Report a security issue privately or email vishal@va7.dev

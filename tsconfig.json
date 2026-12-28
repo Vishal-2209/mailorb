@@ -1,0 +1,45 @@
+{
+	"compilerOptions": {
+		"target": "esnext",
+		"lib": ["dom", "dom.iterable", "esnext"],
+		"allowJs": true,
+		"skipLibCheck": true,
+		"strict": true,
+		"noEmit": true,
+		"esModuleInterop": true,
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"jsx": "react-jsx",
+		"noImplicitAny": false,
+		"incremental": true,
+		"plugins": [
+			{
+				"name": "next"
+			}
+		],
+		"paths": {
+			"@mailorb/plugin-*/ui": ["./packages/plugin-*/src/ui"],
+			"@mailorb/plugin-*/driver": ["./packages/plugin-*/src/driver"],
+			"@mailorb/plugin-*/mail": ["./packages/plugin-*/src/mail"],
+			"@mailorb/plugin-*/platform": ["./packages/plugin-*/src/platform"],
+			"@mailorb/plugin-*/routes": ["./packages/plugin-*/src/routes"],
+			"@mailorb/plugin-*/pages": ["./packages/plugin-*/src/pages"],
+			"@mailorb/plugin-*/video": ["./packages/plugin-*/src/video"],
+			"@mailorb/plugin-sdk": ["./src/plugins/sdk/index"],
+			"@mailorb/plugin-sdk/host/*": ["./src/plugins/sdk/host/*"],
+			"@mailorb/plugin-sdk/*": ["./src/plugins/sdk/*"],
+			"@mailorb/plugin-*": ["./packages/plugin-*/src/index"],
+			"@/*": ["./src/*"]
+		},
+		"types": [
+			"./cloudflare-env.d.ts",
+			"./env.d.ts",
+			"node",
+			"@cloudflare/workers-types"
+		]
+	},
+	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "src/app/.well-known/**/*.ts", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", ".next-node/types/**/*.ts", ".next-node/dev/types/**/*.ts"],
+	"exclude": ["node_modules"]
+}

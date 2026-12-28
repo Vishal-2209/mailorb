@@ -1,0 +1,33 @@
+{
+	"name": "@mailorb/plugin-email-imap",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./mail": "./src/mail.ts"
+	},
+	"mailstorm": {
+		"id": "email-imap",
+		"name": "IMAP",
+		"description": "Receive a domain's mail from an IMAP mailbox, all folders, every five minutes, and save sent mail back to it (IMAP_HOST, IMAP_USER, IMAP_PASSWORD).",
+		"kind": "provider",
+		"requires": {},
+		"mailstorm": ">=0.1.0",
+		"capabilities": [],
+		"uses": {
+			"app-email": "^1.0.0"
+		},
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-email-imap"
+	}
+}

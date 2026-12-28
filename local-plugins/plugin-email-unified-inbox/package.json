@@ -1,0 +1,39 @@
+{
+	"name": "@mailorb/plugin-email-unified-inbox",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./ui": "./src/ui.tsx"
+	},
+	"mailstorm": {
+		"id": "email-unified-inbox",
+		"name": "Unified inbox menu",
+		"description": "A left menu with all inboxes combined on top and each inbox listed below.",
+		"kind": "feature",
+		"requires": {
+			"app-email": "^1.0.0"
+		},
+		"mailstorm": ">=0.6.0",
+		"sdk": "^1.0.0",
+		"capabilities": [
+			"storage"
+		],
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"peerDependencies": {
+		"next": "*",
+		"react": "*"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-email-unified-inbox"
+	}
+}

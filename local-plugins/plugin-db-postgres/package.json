@@ -1,0 +1,33 @@
+{
+	"name": "@mailorb/plugin-db-postgres",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./driver": "./src/driver.ts"
+	},
+	"mailstorm": {
+		"id": "db-postgres",
+		"name": "PostgreSQL (node-postgres)",
+		"description": "PostgreSQL over TCP, including Supabase, RDS and Hyperdrive.",
+		"kind": "database",
+		"driver": "node-postgres",
+		"legacy": true,
+		"requires": [],
+		"mailstorm": ">=0.1.0",
+		"capabilities": [],
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*",
+		"pg": "^8.23.1"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-db-postgres"
+	}
+}

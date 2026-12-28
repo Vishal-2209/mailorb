@@ -1,0 +1,32 @@
+{
+	"name": "@mailorb/plugin-db-d1",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./platform": "./src/platform.ts"
+	},
+	"mailstorm": {
+		"id": "db-d1",
+		"name": "Cloudflare D1",
+		"description": "The D1 database bound to the Worker, and the SQLite file self-hosted installs run on, which has the same shape.",
+		"kind": "provider",
+		"legacy": true,
+		"requires": [],
+		"mailstorm": ">=0.1.0",
+		"capabilities": [],
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*",
+		"drizzle-orm": "^0.45.2"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-db-d1"
+	}
+}

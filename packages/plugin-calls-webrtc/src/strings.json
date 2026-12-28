@@ -1,0 +1,27 @@
+{
+	"en": {
+		"join.title": "Join the call",
+		"join.name": "Your name",
+		"join.namePlaceholder": "How should others see you?",
+		"join.button": "Join",
+		"join.joining": "Joining…",
+		"join.invalid": "This call link is not valid. Ask the organizer for a new one.",
+		"join.closed": "This call has ended or was deleted by the organizer.",
+		"join.failed": "The call could not be started. Try again in a moment.",
+		"join.hint": "Your browser will ask to use your camera and microphone.",
+		"join.left": "You left the call",
+		"join.rejoin": "Rejoin",
+		"settings.title": "Orb WebRTC (Built-in Free)",
+		"settings.help": "Calls run directly peer-to-peer using built-in Mailorb signaling and free public STUN servers — no credit card or external account required.",
+		"settings.ready": "Ready immediately with zero setup. Optionally add a free TURN server (for example Metered OpenRelay) if callers connect behind strict firewalls.",
+		"settings.turnUrls": "Optional TURN server URLs (comma-separated)",
+		"settings.turnUrlsPlaceholder": "turns:standard.relay.metered.ca:443, turn:standard.relay.metered.ca:80",
+		"settings.turnUsername": "TURN username (optional)",
+		"settings.turnCredential": "TURN credential / password (optional)",
+		"settings.turnCredentialPlaceholder": "Leave blank to keep existing",
+		"settings.save": "Save optional TURN settings",
+		"settings.saving": "Saving…",
+		"settings.clearTurn": "Clear TURN",
+		"settings.saved": "Saved."
+	}
+}

@@ -1,0 +1,16 @@
+node_modules
+.next
+.next-node
+.vinext
+.wrangler
+dist
+data
+.env*
+.git
+.vercel
+tests
+changelog
+screenshots
+skills
+.claude
+.vscode

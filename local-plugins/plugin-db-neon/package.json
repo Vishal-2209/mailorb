@@ -1,0 +1,33 @@
+{
+	"name": "@mailorb/plugin-db-neon",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./driver": "./src/driver.ts"
+	},
+	"mailstorm": {
+		"id": "db-neon",
+		"name": "Neon",
+		"description": "Neon and Vercel Postgres over HTTP.",
+		"kind": "database",
+		"driver": "neon",
+		"legacy": true,
+		"requires": [],
+		"mailstorm": ">=0.1.0",
+		"capabilities": [],
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*",
+		"@neondatabase/serverless": "^1.2.0"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-db-neon"
+	}
+}

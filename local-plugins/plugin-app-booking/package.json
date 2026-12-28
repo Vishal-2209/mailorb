@@ -1,0 +1,59 @@
+{
+	"name": "@mailorb/plugin-app-booking",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./routes": "./src/routes.ts",
+		"./pages": "./src/pages.tsx"
+	},
+	"mailstorm": {
+		"id": "app-booking",
+		"name": "Bookorb",
+		"description": "Bookorb scheduling links, availability slots, and automated booking confirmations.",
+		"kind": "app",
+		"legacy": true,
+		"requires": {},
+		"uses": {
+			"app-calendar": "^1.0.0"
+		},
+		"mailstorm": ">=0.5.0",
+		"capabilities": [],
+		"tables": [
+			"booking_confirmation_templates",
+			"booking_events",
+			"bookings"
+		],
+		"app": {
+			"href": "/booking",
+			"labelKey": "calendar.bookings",
+			"menu": true,
+			"order": 30,
+			"account": "calendarEnabled",
+			"routes": [
+				"booking",
+				"public/booking"
+			],
+			"pages": [
+				"/booking",
+				"/book",
+				"/c"
+			],
+			"icon": "icon.webp"
+		},
+		"sdk": "^1.0.0",
+		"isolated": true,
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-app-booking"
+	}
+}

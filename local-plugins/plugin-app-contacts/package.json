@@ -1,0 +1,57 @@
+{
+	"name": "@mailorb/plugin-app-contacts",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./routes": "./src/routes.ts",
+		"./pages": "./src/pages.tsx"
+	},
+	"mailstorm": {
+		"id": "app-contacts",
+		"name": "Contactorb",
+		"description": "Contactorb shared address book, CardDAV sync, and sender profiles.",
+		"kind": "app",
+		"legacy": true,
+		"requires": {},
+		"uses": {},
+		"mailstorm": ">=0.5.0",
+		"capabilities": [],
+		"tables": [
+			"contact_details",
+			"dav_cards"
+		],
+		"app": {
+			"href": "/contacts",
+			"labelKey": "navigation.contacts",
+			"menu": true,
+			"order": 50,
+			"routes": [
+				"contacts",
+				"import/contacts"
+			],
+			"pages": [
+				"/contacts"
+			],
+			"entries": {
+				"routes": true,
+				"pages": true
+			},
+			"icon": "icon.webp"
+		},
+		"sdk": "^1.0.0",
+		"isolated": true,
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-app-contacts"
+	}
+}

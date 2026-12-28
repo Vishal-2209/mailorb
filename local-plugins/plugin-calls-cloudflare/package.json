@@ -1,0 +1,41 @@
+{
+	"name": "@mailorb/plugin-calls-cloudflare",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./video": "./src/video.ts",
+		"./pages": "./src/pages.tsx"
+	},
+	"mailstorm": {
+		"id": "calls-cloudflare",
+		"name": "Cloudflare Realtime",
+		"description": "Calls on Cloudflare RealtimeKit: video or voice only. Guests join from a Mailorb page, no account needed.",
+		"kind": "provider",
+		"legacy": false,
+		"requires": {
+			"app-calls": "^1.0.0"
+		},
+		"mailstorm": ">=0.5.0",
+		"capabilities": [
+			"env",
+			"http"
+		],
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*",
+		"@cloudflare/realtimekit": "^2.2.0"
+	},
+	"peerDependencies": {
+		"react": "*"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-calls-cloudflare"
+	}
+}

@@ -1,0 +1,41 @@
+{
+	"name": "@mailorb/plugin-calls-webrtc",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./video": "./src/video.ts",
+		"./pages": "./src/pages.tsx"
+	},
+	"mailstorm": {
+		"id": "calls-webrtc",
+		"name": "Orb WebRTC (Built-in Free)",
+		"description": "Free peer-to-peer WebRTC video & voice calls with screen share and chat. Zero credit cards, external accounts, or hosting fees required.",
+		"kind": "provider",
+		"legacy": false,
+		"requires": {
+			"app-calls": "^1.0.0"
+		},
+		"mailstorm": ">=0.5.0",
+		"capabilities": [
+			"storage",
+			"settings",
+			"env"
+		],
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"peerDependencies": {
+		"react": "*"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-calls-webrtc"
+	}
+}

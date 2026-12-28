@@ -1,0 +1,31 @@
+{
+	"name": "@mailorb/plugin-storage-r2",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./platform": "./src/platform.ts"
+	},
+	"mailstorm": {
+		"id": "storage-r2",
+		"name": "Cloudflare R2",
+		"description": "Object storage in an R2 bucket bound to the Worker.",
+		"kind": "provider",
+		"legacy": true,
+		"requires": [],
+		"mailstorm": ">=0.1.0",
+		"capabilities": [],
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-storage-r2"
+	}
+}

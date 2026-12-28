@@ -1,0 +1,61 @@
+{
+	"name": "@mailorb/plugin-app-calendar",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./routes": "./src/routes.ts",
+		"./pages": "./src/pages.tsx"
+	},
+	"mailstorm": {
+		"id": "app-calendar",
+		"name": "Calorb",
+		"description": "Calorb team calendars, schedules, CalDAV sync, and fast event invitations.",
+		"kind": "app",
+		"legacy": true,
+		"requires": {},
+		"uses": {
+			"app-email": "^1.0.0",
+			"app-calls": "^1.0.0"
+		},
+		"mailstorm": ">=0.5.0",
+		"capabilities": [],
+		"tables": [
+			"calendar_event_overrides",
+			"calendar_events",
+			"calendar_invite_tombstones",
+			"calendar_occurrence_responses",
+			"dav_calendar_objects"
+		],
+		"app": {
+			"href": "/calendar",
+			"labelKey": "account.calendar",
+			"menu": true,
+			"order": 20,
+			"account": "calendarEnabled",
+			"routes": [
+				"calendar",
+				"import/calendar",
+				"agent/calendar-confirmation"
+			],
+			"pages": [
+				"/calendar"
+			],
+			"icon": "icon.webp"
+		},
+		"sdk": "^1.0.0",
+		"isolated": true,
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-app-calendar"
+	}
+}

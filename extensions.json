@@ -1,0 +1,469 @@
+{
+	"format": 1,
+	"plugins": [
+		{
+			"id": "app-booking",
+			"name": "Bookorb",
+			"kind": "app",
+			"description": "Bookorb scheduling links, availability slots, and automated booking confirmations.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.5.0",
+			"sdk": "^1.0.0",
+			"requires": {},
+			"oldNames": [],
+			"app": {
+				"href": "/booking",
+				"pages": [
+					"/booking",
+					"/book",
+					"/c"
+				],
+				"routes": [
+					"booking",
+					"public/booking"
+				]
+			}
+		},
+		{
+			"id": "app-calendar",
+			"name": "Calorb",
+			"kind": "app",
+			"description": "Calorb team calendars, schedules, CalDAV sync, and fast event invitations.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.5.0",
+			"sdk": "^1.0.0",
+			"requires": {},
+			"oldNames": [],
+			"app": {
+				"href": "/calendar",
+				"pages": [
+					"/calendar"
+				],
+				"routes": [
+					"calendar",
+					"import/calendar",
+					"agent/calendar-confirmation"
+				]
+			}
+		},
+		{
+			"id": "app-calls",
+			"name": "Callorb",
+			"kind": "app",
+			"description": "Callorb instant voice and video meeting rooms linked to calendar events.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.5.0",
+			"sdk": "^1.0.0",
+			"requires": {},
+			"oldNames": [],
+			"app": {
+				"href": "/calls",
+				"pages": [
+					"/calls"
+				],
+				"routes": [
+					"calls"
+				]
+			}
+		},
+		{
+			"id": "app-contacts",
+			"name": "Contactorb",
+			"kind": "app",
+			"description": "Contactorb shared address book, CardDAV sync, and sender profiles.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.5.0",
+			"sdk": "^1.0.0",
+			"requires": {},
+			"oldNames": [],
+			"app": {
+				"href": "/contacts",
+				"pages": [
+					"/contacts"
+				],
+				"routes": [
+					"contacts",
+					"import/contacts"
+				]
+			}
+		},
+		{
+			"id": "app-drive",
+			"name": "Driveorb",
+			"kind": "app",
+			"description": "Driveorb team file storage, encrypted sharing links, and email attachments.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.5.0",
+			"sdk": "^1.0.0",
+			"requires": {},
+			"oldNames": [],
+			"app": {
+				"href": "/drive",
+				"pages": [
+					"/drive",
+					"/d"
+				],
+				"routes": [
+					"drive",
+					"shared-files",
+					"messages/[messageId]/attachments/[attachmentId]/save-to-drive"
+				]
+			}
+		},
+		{
+			"id": "app-email",
+			"name": "Mailorb",
+			"kind": "app",
+			"description": "Mailorb inbox, mailboxes, rules, threads, and privacy-first email workflows.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.5.0",
+			"sdk": "^1.0.0",
+			"requires": {},
+			"oldNames": [],
+			"app": {
+				"href": "/inbox",
+				"pages": [
+					"/inbox",
+					"/sent",
+					"/drafts",
+					"/archived",
+					"/spam",
+					"/trash",
+					"/starred",
+					"/snoozed",
+					"/scheduled",
+					"/promotions",
+					"/folders",
+					"/labels"
+				],
+				"routes": [
+					"messages",
+					"send",
+					"drafts",
+					"folders",
+					"mailboxes",
+					"follow-ups",
+					"templates",
+					"subscriptions",
+					"jmap",
+					"well-known/jmap"
+				]
+			}
+		},
+		{
+			"id": "app-launcher",
+			"name": "Orb Suite",
+			"kind": "app",
+			"description": "Orb ecosystem app launcher and AI workspace entry.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.5.0",
+			"sdk": "^1.0.0",
+			"requires": {},
+			"oldNames": [],
+			"app": {
+				"href": "/launch",
+				"pages": [
+					"/launch"
+				],
+				"routes": []
+			}
+		},
+		{
+			"id": "calls-cloudflare",
+			"name": "Cloudflare Realtime",
+			"kind": "provider",
+			"description": "Calls on Cloudflare RealtimeKit: video or voice only. Guests join from a Mailstorm page, no account needed.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.5.0",
+			"sdk": null,
+			"requires": {
+				"app-calls": "^1.0.0"
+			},
+			"oldNames": []
+		},
+		{
+			"id": "calls-webrtc",
+			"name": "Orb WebRTC (Built-in Free)",
+			"kind": "provider",
+			"description": "Free peer-to-peer WebRTC video & voice calls with screen share and chat. Zero credit cards, external accounts, or hosting fees required.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.5.0",
+			"sdk": "^1.0.0",
+			"requires": {
+				"app-calls": "^1.0.0"
+			},
+			"oldNames": [],
+			"app": null
+		},
+		{
+			"id": "db-d1",
+			"name": "Cloudflare D1",
+			"kind": "provider",
+			"description": "The D1 database bound to the Worker, and the SQLite file self-hosted installs run on, which has the same shape.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.1.0",
+			"sdk": null,
+			"requires": [],
+			"oldNames": []
+		},
+		{
+			"id": "db-neon",
+			"name": "Neon",
+			"kind": "database",
+			"description": "Neon and Vercel Postgres over HTTP.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.1.0",
+			"sdk": null,
+			"requires": [],
+			"oldNames": []
+		},
+		{
+			"id": "db-postgres",
+			"name": "PostgreSQL (node-postgres)",
+			"kind": "database",
+			"description": "PostgreSQL over TCP, including Supabase, RDS and Hyperdrive.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.1.0",
+			"sdk": null,
+			"requires": [],
+			"oldNames": []
+		},
+		{
+			"id": "email-client",
+			"name": "Email accounts",
+			"kind": "app",
+			"description": "Add Gmail or any IMAP/SMTP account and use it inside the inbox.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.6.0",
+			"sdk": "^1.0.0",
+			"requires": {
+				"app-email": "^1.0.0"
+			},
+			"oldNames": [],
+			"app": {
+				"href": "/email-accounts",
+				"pages": [
+					"/email-accounts"
+				],
+				"routes": [
+					"email-client"
+				]
+			}
+		},
+		{
+			"id": "email-cloudflare",
+			"name": "Cloudflare Email",
+			"kind": "provider",
+			"description": "Send through the platform mail sender (Cloudflare Email Sending, or SMTP when self-hosted) and receive through Cloudflare Email Routing.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.1.0",
+			"sdk": null,
+			"requires": {},
+			"oldNames": []
+		},
+		{
+			"id": "email-imap",
+			"name": "IMAP",
+			"kind": "provider",
+			"description": "Receive a domain's mail from an IMAP mailbox, all folders, every five minutes, and save sent mail back to it (IMAP_HOST, IMAP_USER, IMAP_PASSWORD).",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.1.0",
+			"sdk": null,
+			"requires": {},
+			"oldNames": []
+		},
+		{
+			"id": "email-notes",
+			"name": "Conversation notes",
+			"kind": "feature",
+			"description": "Notes on a conversation, shared with everyone who can read the mailbox.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.6.1",
+			"sdk": "^1.0.0",
+			"requires": {
+				"app-email": "^1.0.0"
+			},
+			"oldNames": []
+		},
+		{
+			"id": "email-resend",
+			"name": "Resend",
+			"kind": "provider",
+			"description": "Send and receive mail through Resend.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.1.0",
+			"sdk": null,
+			"requires": {},
+			"oldNames": []
+		},
+		{
+			"id": "email-ses",
+			"name": "Amazon SES",
+			"kind": "provider",
+			"description": "Send and receive mail through Amazon SES.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.1.0",
+			"sdk": null,
+			"requires": {},
+			"oldNames": []
+		},
+		{
+			"id": "email-smtp",
+			"name": "SMTP",
+			"kind": "provider",
+			"description": "Send a domain's mail through any SMTP server (SMTP_HOST, SMTP_USER, SMTP_PASSWORD).",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.1.0",
+			"sdk": null,
+			"requires": {},
+			"oldNames": []
+		},
+		{
+			"id": "email-tracking",
+			"name": "Read receipts",
+			"kind": "feature",
+			"description": "See when a sent message is opened, with a tracking pixel.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.1",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.1.0",
+			"sdk": null,
+			"requires": {
+				"app-email": "^1.0.0"
+			},
+			"oldNames": []
+		},
+		{
+			"id": "email-unified-inbox",
+			"name": "Unified inbox menu",
+			"kind": "feature",
+			"description": "A left menu with all inboxes combined on top and each inbox listed below.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.6.0",
+			"sdk": "^1.0.0",
+			"requires": {
+				"app-email": "^1.0.0"
+			},
+			"oldNames": []
+		},
+		{
+			"id": "storage-r2",
+			"name": "Cloudflare R2",
+			"kind": "provider",
+			"description": "Object storage in an R2 bucket bound to the Worker.",
+			"author": "Vishal Aidasani",
+			"icon": null,
+			"repository": "Vishal-2209/mailorb",
+			"version": "1.0.0",
+			"publishedAt": "2026-12-28T00:00:00Z",
+			"notes": "",
+			"mailstorm": ">=0.1.0",
+			"sdk": null,
+			"requires": [],
+			"oldNames": []
+		}
+	]
+}

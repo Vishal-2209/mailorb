@@ -1,0 +1,36 @@
+{
+	"name": "@mailorb/plugin-email-ses",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./mail": "./src/mail.ts"
+	},
+	"mailstorm": {
+		"id": "email-ses",
+		"name": "Amazon SES",
+		"description": "Send and receive mail through Amazon SES.",
+		"kind": "provider",
+		"legacy": true,
+		"requires": {},
+		"mailstorm": ">=0.1.0",
+		"capabilities": [],
+		"uses": {
+			"app-email": "^1.0.0"
+		},
+		"sends": true,
+		"repository": "Vishal-2209/mailorb"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*",
+		"zod": "^4.6.7"
+	},
+	"license": "AGPL-3.0-only",
+	"author": "Vishal Aidasani <vishal@va7.dev>",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/Vishal-2209/mailorb.git",
+		"directory": "packages/plugin-email-ses"
+	}
+}
