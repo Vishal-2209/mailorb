@@ -20,6 +20,9 @@ import {
 	ArrowSquareOutIcon,
 	ArrowUpIcon,
 	ArrowUUpLeftIcon,
+	ArrowUUpRightIcon,
+	ArrowsDownUpIcon,
+	ArrowsLeftRightIcon,
 	AtIcon,
 	BellIcon,
 	BellRingingIcon,
@@ -30,6 +33,8 @@ import {
 	CalendarDotsIcon,
 	CalendarPlusIcon,
 	CameraIcon,
+	ChartBarIcon,
+	ClipboardTextIcon,
 	CaretDownIcon,
 	CaretLeftIcon,
 	CaretRightIcon,
@@ -54,6 +59,7 @@ import {
 	DotsThreeCircleVerticalIcon,
 	DotsThreeVerticalIcon,
 	DownloadSimpleIcon,
+	EraserIcon,
 	EnvelopeIcon,
 	EnvelopeSimpleIcon,
 	EnvelopeSimpleOpenIcon,
@@ -75,6 +81,8 @@ import {
 	FunnelSimpleIcon,
 	GearIcon,
 	GlobeIcon,
+	GridFourIcon,
+	HashIcon,
 	HardDriveIcon,
 	HardDrivesIcon,
 	ImageIcon,
@@ -88,11 +96,14 @@ import {
 	ListNumbersIcon,
 	LockKeyIcon,
 	MagnifyingGlassIcon,
+	MagnifyingGlassPlusIcon,
 	MapPinIcon,
+	MathOperationsIcon,
 	MinusIcon,
 	MusicNoteIcon,
 	NoteIcon,
 	NotePencilIcon,
+	PaintRollerIcon,
 	PaletteIcon,
 	PaperclipIcon,
 	PaperPlaneRightIcon,
@@ -108,28 +119,37 @@ import {
 	PlugsConnectedIcon,
 	PlusIcon,
 	PresentationIcon,
+	PrinterIcon,
 	ProhibitIcon,
 	PulseIcon,
 	QuestionIcon,
 	QuotesIcon,
 	RepeatIcon,
 	RobotIcon,
+	ScissorsIcon,
+	SelectionAllIcon,
 	ShareNetworkIcon,
 	ShieldIcon as PhosphorShieldIcon,
 	ShieldCheckIcon,
 	ShieldSlashIcon,
+	ShuffleIcon,
+	SigmaIcon,
 	WarningOctagonIcon,
 	SignInIcon,
 	SignOutIcon,
 	SlidersHorizontalIcon,
+	SmileyIcon,
 	SparkleIcon,
 	SpinnerGapIcon,
 	SquareIcon,
 	StarIcon,
+	TableIcon,
 	TagIcon,
 	TextAaIcon,
+	TextAlignCenterIcon,
 	TextAlignJustifyIcon,
 	TextAlignLeftIcon,
+	TextAlignRightIcon,
 	TextBIcon,
 	TextItalicIcon,
 	TextStrikethroughIcon,
@@ -157,6 +177,7 @@ import type { IconProps, LucideIcon } from "./icons-types";
 import { createIcon } from "./icons-utils";
 
 export type { IconNode, IconProps, LucideIcon } from "./icons-types";
+export { CellMerge, FolderMove } from "./icons-custom";
 
 export const HamburgerMenuIcon = forwardRef<SVGSVGElement, IconProps>(
 	({ size = 24, strokeWidth: _strokeWidth, absoluteStrokeWidth: _abs, weight: _weight, ...props }, ref) => (
@@ -181,7 +202,27 @@ export const MessageCircle = createIcon(ChatCircleIcon, "MessageCircle");
 export const Activity = createIcon(PulseIcon, "Activity");
 export const AlertCircle = createIcon(WarningCircleIcon, "AlertCircle");
 export const AlertTriangle = createIcon(WarningIcon, "AlertTriangle");
+export const AlignCenter = createIcon(TextAlignCenterIcon, "AlignCenter");
 export const AlignLeft = createIcon(TextAlignLeftIcon, "AlignLeft");
+export const AlignRight = createIcon(TextAlignRightIcon, "AlignRight");
+export const ArrowsDownUp = createIcon(ArrowsDownUpIcon, "ArrowsDownUp");
+export const ArrowsLeftRight = createIcon(ArrowsLeftRightIcon, "ArrowsLeftRight");
+export const ChartBar = createIcon(ChartBarIcon, "ChartBar");
+export const ClipboardText = createIcon(ClipboardTextIcon, "ClipboardText");
+export const Eraser = createIcon(EraserIcon, "Eraser");
+export const GridFour = createIcon(GridFourIcon, "GridFour");
+export const Hash = createIcon(HashIcon, "Hash");
+export const MathOperations = createIcon(MathOperationsIcon, "MathOperations");
+export const PaintRoller = createIcon(PaintRollerIcon, "PaintRoller");
+export const Printer = createIcon(PrinterIcon, "Printer");
+export const Redo2 = createIcon(ArrowUUpRightIcon, "Redo2");
+export const Scissors = createIcon(ScissorsIcon, "Scissors");
+export const SelectionAll = createIcon(SelectionAllIcon, "SelectionAll");
+export const Shuffle = createIcon(ShuffleIcon, "Shuffle");
+export const Sigma = createIcon(SigmaIcon, "Sigma");
+export const Smiley = createIcon(SmileyIcon, "Smiley");
+export const Table = createIcon(TableIcon, "Table");
+export const ZoomIn = createIcon(MagnifyingGlassPlusIcon, "ZoomIn");
 export const Archive = createIcon(TrayArrowDownIcon, "Archive");
 export const ArchiveRestore = createIcon(TrayArrowUpIcon, "ArchiveRestore");
 export const ArrowDown = createIcon(ArrowDownIcon, "ArrowDown");

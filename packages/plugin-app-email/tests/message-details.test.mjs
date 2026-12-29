@@ -135,7 +135,7 @@ test("a passing DMARC result is not overruled by a forwarded SPF failure", () =>
 test("sender-name and cross-domain Reply-To warnings survive a passing authentication", () => {
 	assert.deepEqual(
 		details.getSenderWarning(message({
-			fromAddr: '"vishal@va7.dev" <alerts@paypal-secure.test>',
+			fromAddr: '"security@paypal.com" <alerts@paypal-secure.test>',
 			replyTo: '"Help" <help@paypal-help.test>',
 		}), authentication()),
 		{ level: "warning", reasons: ["senderName", "replyTo"] },

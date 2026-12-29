@@ -31,22 +31,57 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
 	const { appName } = await getHomeBranding();
+	const displayName = appName === "Mailorb" ? "Mailorb: Orb Suite" : appName;
+	const description =
+		"Open-source, self-hosted alternative to Google Workspace: custom domain Mailorb webmail, Docorb (.docx), Sheetorb (.xlsx), Slideorb (.pptx), Formorb, Calorb CalDAV, Driveorb storage, Bookorb, Contactorb, Callorb & Android app.";
 	return {
 		metadataBase: new URL("https://mail.va7.dev"),
-		title: appName,
-		description: "Private team email and Orb productivity suite — own your database, object storage, and domains.",
-		icons: { icon: "/api/branding/icon", apple: "/apple-touch-icon.png" },
+		applicationName: displayName,
+		title: {
+			default: `${appName}: Open-Source Self-Hosted Google Workspace Alternative`,
+			template: `%s · ${appName}`,
+		},
+		description,
+		keywords: [
+			"open source google workspace alternative",
+			"self hosted google workspace alternative",
+			"free custom domain email",
+			"open source gmail alternative",
+			"Mailorb",
+			"Orb Suite",
+			"Docorb",
+			"Sheetorb",
+			"Slideorb",
+			"Formorb",
+			"Calorb",
+			"Bookorb",
+			"Driveorb",
+			"Contactorb",
+			"Callorb",
+		],
+		icons: {
+			icon: [
+				{ url: "/api/branding/icon", type: "image/png" },
+				{ url: "/favicon.ico", sizes: "any" },
+				{ url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+				{ url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+				{ url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+			],
+			shortcut: "/favicon.ico",
+			apple: "/apple-touch-icon.png",
+		},
+		manifest: "/manifest.webmanifest",
 		openGraph: {
-			title: `${appName} — Private Team Email & Orb Workspace`,
-			description: "Self-hosted and BYO-database email workspace with Calorb, Bookorb, Driveorb, Contactorb, Callorb, and native Android app.",
+			title: `${appName}: Open-Source Self-Hosted Google Workspace Alternative`,
+			description,
 			type: "website",
-			siteName: appName,
-			images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${appName} Workspace` }],
+			siteName: "Orb Suite · Mailorb",
+			images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${appName}: Open-Source Google Workspace Alternative` }],
 		},
 		twitter: {
 			card: "summary_large_image",
-			title: `${appName} — Private Team Email`,
-			description: "Own your email database, storage, and custom domains with Mailorb.",
+			title: `${appName}: Open-Source Self-Hosted Workspace`,
+			description,
 			images: ["/og-image.png"],
 		},
 		appleWebApp: {

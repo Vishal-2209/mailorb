@@ -68,6 +68,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
       placeholder,
       valuePrefix,
       plain = false,
+      density = "default",
       disabled,
       required,
       name,
@@ -108,6 +109,7 @@ export const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
             aria-describedby={ariaDescribedBy}
             className={cn(
               "flex w-full min-w-0 items-center gap-2 rounded-md bg-transparent outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-neutral-500",
+              density === "compact" && "h-7 text-xs",
               plain ? "justify-end gap-1 text-right" : "justify-between text-left",
               className,
             )}

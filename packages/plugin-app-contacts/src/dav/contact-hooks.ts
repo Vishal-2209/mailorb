@@ -11,7 +11,7 @@ import { MAX_CARD_BYTES, MAX_PUT_BODY, staleGuard } from "@mailorb/plugin-sdk/ho
 import { isMissingColumnError, isMissingTableError, isUniqueConstraintError } from "@mailorb/plugin-sdk/host/lib/database-errors";
 
 /**
- * Mailorb-side contact edits reach the address book (spec 8.4): the Contacts API calls these after it saved or before
+ * Mailstorm-side contact edits reach the address book (spec 8.4): the Contacts API calls these after it saved or before
  * it deletes a contact. Active for every user who has an address book (the row `dav_collections` made by their first
  * CardDAV request), whether or not the administrator's DAV switch is on right now, so the two sides stay in step while it
  * is off. A user without an address book costs one primary-key read per contact edit. A save never throws: the contact
@@ -83,7 +83,7 @@ async function changeCard(env: CloudflareEnv, userId: string, cardId: string, ed
 
 /** A new card for a contact that has none, and the link; the contact keeps its own name (the card's FN is that name, or the address). */
 async function createCard(env: CloudflareEnv, userId: string, contact: ContactRef): Promise<void> {
-	// Own addresses are managed in Mailorb; a card for one would be unlinked by the next rename and made again.
+	// Own addresses are managed in Mailstorm; a card for one would be unlinked by the next rename and made again.
 	if (!isDavAddress(contact.email) || (await ownAddresses(env, userId, [contact.email])).has(contact.email)) return;
 	const db = getDb(env);
 	const cid = addressBookCollectionId(userId);
@@ -113,7 +113,7 @@ async function createCard(env: CloudflareEnv, userId: string, contact: ContactRe
 }
 
 /**
- * After a contact was created or renamed in Mailorb: a linked card gets the new name (FN and N, every other line kept)
+ * After a contact was created or renamed in Mailstorm: a linked card gets the new name (FN and N, every other line kept)
  * and so do the contacts sharing it; a contact without a card (or whose card is gone) gets a new one.
  */
 export async function mirrorContactSaved(env: CloudflareEnv, userId: string, contact: ContactRef): Promise<void> {
@@ -128,7 +128,7 @@ export async function mirrorContactSaved(env: CloudflareEnv, userId: string, con
 }
 
 /**
- * Before a contact is deleted in Mailorb: its EMAIL line leaves its card, and the card goes only when nothing else is left
+ * Before a contact is deleted in Mailstorm: its EMAIL line leaves its card, and the card goes only when nothing else is left
  * on it (a card with a phone number, a second address of any kind or any other property stays, as the phone stored it).
  * True when the contact may be deleted; false when the card could not be changed (a phone kept changing it), so the caller
  * keeps the contact and the user can try again. A database error is thrown.

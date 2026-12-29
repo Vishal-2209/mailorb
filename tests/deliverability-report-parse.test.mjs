@@ -15,7 +15,7 @@ await build({ entryPoints: { parse: join(root, "src/lib/deliverability/report-pa
 const parse = await import(pathToFileURL(join(outDir, "parse.mjs")).href);
 const { REPORT_LIMITS, ReportError, extractReportXml, parseDmarcAggregateXml, reportKey, rowKey } = parse;
 
-const fixture = (name) => readFileSync(join(root, "tests/fixtures/dmarc", name), "utf8");
+const fixture = (name) => readFileSync(join(root, "tests/fixtures/dmarc", name), "utf8").replaceAll("\r\n", "\n");
 const bytes = (text) => new TextEncoder().encode(text);
 const NOW = new Date("2025-11-19T12:00:00Z");
 const opts = { hostname: "example.com", now: NOW };

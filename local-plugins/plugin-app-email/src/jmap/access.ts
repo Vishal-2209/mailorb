@@ -4,7 +4,7 @@ import { listAccessibleMailboxes } from "@mailorb/plugin-sdk/host/lib/mailboxes/
 import { getMailboxDomainAddresses } from "@mailorb/plugin-sdk/host/lib/mailboxes/domain-addresses";
 import type { AccessibleMailbox, JmapContext } from "./types";
 
-/** Every Mailorb mailbox the key's user can read, in a JMAP-shaped record. */
+/** Every Mailstorm mailbox the key's user can read, in a JMAP-shaped record. */
 export function listJmapMailboxes(ctx: JmapContext): Promise<AccessibleMailbox[]> {
 	if (ctx.memo === null) return loadJmapMailboxes(ctx);
 	const memo = (ctx.memo ??= {});

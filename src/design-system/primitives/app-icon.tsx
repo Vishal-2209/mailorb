@@ -7,5 +7,5 @@ import { cn } from "@/lib/utils";
  * <AppIcon src="/app-icons/app-email.png" />
  */
 export function AppIcon({ src, className }: { src: string; className?: string }) {
-	return <img src={src} alt="" className={cn("size-16 md:size-20 object-contain", className)} />;
+	return <img src={src} alt="" className={cn("size-10 object-contain", className)} />;
 }

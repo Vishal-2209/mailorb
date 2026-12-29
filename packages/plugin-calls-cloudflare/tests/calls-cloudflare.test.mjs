@@ -329,9 +329,9 @@ test("app routes: list, create and choose", async () => {
 	assert.equal(cloud.calls[0].auth, "Bearer video-token");
 	assert.match(cloud.calls[0].path, /\/accounts\/acct1\/realtime\/kit\/apps\?per_page=100$/);
 
-	const created = await adminRoute("POST", "apps").handler(adminRequest("POST", { name: "  Mailorb  " }), ctx);
+	const created = await adminRoute("POST", "apps").handler(adminRequest("POST", { name: "  Mailstorm  " }), ctx);
 	assert.equal(created.status, 201);
-	assert.equal(cloud.calls.find((call) => call.method === "POST").body.name, "Mailorb");
+	assert.equal(cloud.calls.find((call) => call.method === "POST").body.name, "Mailstorm");
 	assert.equal(store.values.appId, APP, "a new app is used straight away");
 	assert.equal((await created.json()).selected, APP);
 

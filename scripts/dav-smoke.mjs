@@ -1,6 +1,6 @@
 /**
  * Short check of calendar and contacts sync (CalDAV and CardDAV) against a
- * running Mailorb: discovery, listing the calendar and address book
+ * running Mailstorm: discovery, listing the calendar and address book
  * collections, then create, read and delete one test event and one test
  * contact. It deletes what it creates.
  *
@@ -79,10 +79,10 @@ async function roundTrip(label, folder, name, type, body, mustContain) {
 }
 
 const stamp = Date.now();
-const event = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mailorb//dav-smoke//EN", "BEGIN:VEVENT", `UID:dav-smoke-${stamp}@mailstorm`, "DTSTAMP:20260101T000000Z", "DTSTART:20300101T100000Z", "DTEND:20300101T110000Z", "SUMMARY:Mailorb sync check", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
-const card = ["BEGIN:VCARD", "VERSION:3.0", `UID:dav-smoke-${stamp}`, "FN:Mailorb Sync Check", "N:Check;Mailorb Sync;;;", `EMAIL:sync-check-${stamp}@example.invalid`, "END:VCARD", ""].join("\r\n");
-await roundTrip("Calendar", calendarHome, `dav-smoke-${stamp}.ics`, "text/calendar; charset=utf-8", event, "Mailorb sync check");
-await roundTrip("Contacts", bookHome, `dav-smoke-${stamp}.vcf`, "text/vcard; charset=utf-8", card, "Mailorb Sync Check");
+const event = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mailstorm//dav-smoke//EN", "BEGIN:VEVENT", `UID:dav-smoke-${stamp}@mailstorm`, "DTSTAMP:20260101T000000Z", "DTSTART:20300101T100000Z", "DTEND:20300101T110000Z", "SUMMARY:Mailstorm sync check", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+const card = ["BEGIN:VCARD", "VERSION:3.0", `UID:dav-smoke-${stamp}`, "FN:Mailstorm Sync Check", "N:Check;Mailstorm Sync;;;", `EMAIL:sync-check-${stamp}@example.invalid`, "END:VCARD", ""].join("\r\n");
+await roundTrip("Calendar", calendarHome, `dav-smoke-${stamp}.ics`, "text/calendar; charset=utf-8", event, "Mailstorm sync check");
+await roundTrip("Contacts", bookHome, `dav-smoke-${stamp}.vcf`, "text/vcard; charset=utf-8", card, "Mailstorm Sync Check");
 
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll checks passed");
 process.exit(failed ? 1 : 0);

@@ -9,7 +9,7 @@ import type { HeaderSearchProps } from "./header-search-types";
 // The header search shared by every layout. On phones it is an icon beside the menu button
 // until tapped, then covers the header at full width; the wrapper still fills the row so
 // whatever follows it stays pushed to the right.
-export function HeaderSearch({ value, onChange, label, placeholder, onSubmit, trailing, inputProps, mobileEnd, formClassName }: HeaderSearchProps) {
+export function HeaderSearch({ value, onChange, label, placeholder, onSubmit, trailing, inputProps, mobileEnd, inlineOnMobile, formClassName }: HeaderSearchProps) {
 	const [expanded, setExpanded] = useState(false);
 	const inputRef = useRef<HTMLInputElement>(null);
 

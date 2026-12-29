@@ -42,7 +42,7 @@ type DeviceSettingsProps = {
 
 /**
  * Settings > Security / Devices card listing phones and tablets signed in with the
- * Mailorb mobile app, plus a single-use QR + pairing-key flow for linking a phone.
+ * Mailstorm mobile app, plus a single-use QR + pairing-key flow for linking a phone.
  */
 export function DeviceSettings({ pairOpen, onPairOpenChange, showInlinePairButton = false }: DeviceSettingsProps) {
 	const { t } = useLanguage();

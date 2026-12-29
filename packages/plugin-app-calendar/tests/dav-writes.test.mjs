@@ -126,7 +126,7 @@ test("PUT creates with If-None-Match: *, GET returns the same bytes and the same
 	assert.ok(hrefs(await listed.text()).includes(`${CAL}new.ics`));
 	const id = idOf(sql, "new.ics");
 	const master = row(sql, id);
-	assert.deepEqual([master.title, master.dav_object_id, master.repeat, master.rrule, master.time_zone, master.reminder_minutes], ["Planning", id, "none", null, "Europe/Berlin", null], "VALARM never becomes a Mailorb reminder");
+	assert.deepEqual([master.title, master.dav_object_id, master.repeat, master.rrule, master.time_zone, master.reminder_minutes], ["Planning", id, "none", null, "Europe/Berlin", null], "VALARM never becomes a Mailstorm reminder");
 	assert.equal(master.starts_at, sec("2026-11-02T08:00:00Z"));
 	assert.equal(master.attendees, '["ann@example.test"]');
 	assert.equal(sql.prepare("SELECT uid FROM dav_calendar_objects WHERE id = ?").get(id).uid, "uid-1");
@@ -153,17 +153,17 @@ test("PUT replaces with a matching If-Match; a stale, missing or weak If-Match i
 	assert.equal((await put(env, key, "e.ics", phoneEvent("uid-1", "Five"), { "If-Match": "*" })).status, 204);
 });
 
-test("a Mailorb-side edit is merged into the body and a stale client cannot clobber it", async (t) => {
+test("a Mailstorm-side edit is merged into the body and a stale client cannot clobber it", async (t) => {
 	const { env, key, sql } = await fixture(t);
 	const created = await put(env, key, "e.ics", phoneEvent(), { "If-None-Match": "*" });
 	const etag = created.headers.get("ETag");
 	const id = idOf(sql, "e.ics");
 	const { token } = { token: tokenOf(await (await syncSince(env, key, "")).text()) };
-	sql.prepare("UPDATE calendar_events SET title = 'Renamed in Mailorb', attendees = ?, updated_at = updated_at + 1 WHERE id = ?").run('["ann@example.test","new@example.test"]', id);
+	sql.prepare("UPDATE calendar_events SET title = 'Renamed in Mailstorm', attendees = ?, updated_at = updated_at + 1 WHERE id = ?").run('["ann@example.test","new@example.test"]', id);
 	const changed = await get(env, key, "e.ics");
 	assert.notEqual(changed.headers.get("ETag"), etag, "the trigger moved the ETag");
 	const merged = await changed.text();
-	assert.match(merged, /SUMMARY:Renamed in Mailorb/);
+	assert.match(merged, /SUMMARY:Renamed in Mailstorm/);
 	assert.match(merged, /X-APPLE-TRAVEL-ADVISORY-BEHAVIOR:AUTOMATIC/, "unmapped properties survive");
 	assert.equal((merged.match(/BEGIN:VALARM/g) ?? []).length, 2, "both alarms survive");
 	assert.match(merged, /ATTENDEE;CN="Ann: Lee";PARTSTAT=ACCEPTED;RSVP=TRUE:mailto:ann@example.test/, "an unchanged guest keeps its parameters");
@@ -172,14 +172,14 @@ test("a Mailorb-side edit is merged into the body and a stale client cannot clob
 	assert.match(merged, /DTSTART:20261102T080000Z\r\nDTEND:20261102T090000Z/, "a one-off event is written in UTC, the same instants");
 	const stale = await put(env, key, "e.ics", phoneEvent("uid-1", "Stale phone edit"), { "If-Match": etag });
 	assert.equal(stale.status, 412);
-	assert.equal(row(sql, id).title, "Renamed in Mailorb");
-	assert.ok(hrefs(await (await syncSince(env, key, token)).text()).includes(`${CAL}e.ics`), "sync shows the Mailorb-side change");
+	assert.equal(row(sql, id).title, "Renamed in Mailstorm");
+	assert.ok(hrefs(await (await syncSince(env, key, token)).text()).includes(`${CAL}e.ics`), "sync shows the Mailstorm-side change");
 });
 
 const changeRows = (sql) => sql.prepare("SELECT count(*) AS n FROM dav_changes").get().n;
 const guardRows = (sql) => sql.prepare("SELECT count(*) AS n FROM dav_sync_state WHERE collection_id LIKE 'guard:%'").get().n;
 
-test("a Mailorb-side edit between the read and the write makes the PUT 412 and overwrites nothing", async (t) => {
+test("a Mailstorm-side edit between the read and the write makes the PUT 412 and overwrites nothing", async (t) => {
 	const { env, key, sql, stats } = await fixture(t);
 	const series = ics(
 		vevent(["DTSTART:20261102T090000Z", "RRULE:FREQ=DAILY", "SUMMARY:Daily"]),
@@ -189,14 +189,14 @@ test("a Mailorb-side edit between the read and the write makes the PUT 412 and o
 	assert.equal(created.status, 201);
 	const id = idOf(sql, "e.ics");
 	assert.equal(guardRows(sql), 0, "the guard leaves no rows behind");
-	const edit = () => sql.prepare("UPDATE calendar_events SET title = 'Edited in Mailorb', updated_at = updated_at + 1 WHERE id = ?").run(id);
+	const edit = () => sql.prepare("UPDATE calendar_events SET title = 'Edited in Mailstorm', updated_at = updated_at + 1 WHERE id = ?").run(id);
 	for (const headers of [{ "If-Match": created.headers.get("ETag") }, {}]) {
 		stats.beforeBatch = edit;
 		const before = rows(sql);
 		const changes = changeRows(sql);
 		const refused = await put(env, key, "e.ics", ics(vevent(["DTSTART:20261102T090000Z", "SUMMARY:Phone overwrite"])), headers);
 		assert.equal(refused.status, 412, JSON.stringify(headers));
-		assert.equal(row(sql, id).title, "Edited in Mailorb");
+		assert.equal(row(sql, id).title, "Edited in Mailstorm");
 		assert.equal(rows(sql).length, before.length, "the override rows were not touched");
 		assert.equal(sql.prepare("SELECT body FROM dav_calendar_objects WHERE id = ?").get(id).body, series, "the stored body is the one before");
 		assert.equal(changeRows(sql), changes + 1, "only the edit is in the change log");
@@ -355,7 +355,7 @@ test("a PUT stays under 40 statements and 100 bound parameters, even at the larg
 	assert.equal((await put(env, key, "big.ics", tooMany)).status, 403);
 });
 
-test("nothing in a body is fetched, and an alarm sets no Mailorb reminder", async (t) => {
+test("nothing in a body is fetched, and an alarm sets no Mailstorm reminder", async (t) => {
 	const { env, key, sql } = await fixture(t);
 	const real = globalThis.fetch;
 	globalThis.fetch = () => {
@@ -371,7 +371,7 @@ test("nothing in a body is fetched, and an alarm sets no Mailorb reminder", asyn
 	assert.equal(rows(sql)[0].reminder_minutes, null);
 });
 
-test("a reminder set in Mailorb reaches the client as the first alarm, the client's other alarms stay", async (t) => {
+test("a reminder set in Mailstorm reaches the client as the first alarm, the client's other alarms stay", async (t) => {
 	const { env, key, sql } = await fixture(t);
 	await put(env, key, "r.ics", phoneEvent());
 	sql.prepare("UPDATE calendar_events SET reminder_minutes = 30, updated_at = updated_at + 1").run();
@@ -403,7 +403,7 @@ test("the gate: switch off, scope, calendar off, wrong user and the write budget
 	assert.equal((await del(limited.env, limited.key, "a.ics")).status, 503);
 });
 
-test("a moved occurrence is never also an EXDATE after a Mailorb-side edit", async (t) => {
+test("a moved occurrence is never also an EXDATE after a Mailstorm-side edit", async (t) => {
 	const { env, key, sql } = await fixture(t);
 	const series = ics(
 		vevent(["DTSTART;TZID=Europe/Berlin:20261102T090000", "DTEND;TZID=Europe/Berlin:20261102T100000", "RRULE:FREQ=WEEKLY;INTERVAL=2", "EXDATE;TZID=Europe/Berlin:20261116T090000", "SUMMARY:Biweekly"]),
@@ -418,7 +418,7 @@ test("a moved occurrence is never also an EXDATE after a Mailorb-side edit", asy
 	assert.doesNotMatch(merged, /EXDATE[^\r\n]*(20261130T080000Z|20261130T090000)/, "the overridden instant is not excluded as well");
 });
 
-test("a rule the rows cannot hold survives a Mailorb-side rename", async (t) => {
+test("a rule the rows cannot hold survives a Mailstorm-side rename", async (t) => {
 	const { env, key, sql } = await fixture(t);
 	const body = ics(vevent(["DTSTART;TZID=Europe/Berlin:20261102T090000", "DTEND;TZID=Europe/Berlin:20261102T100000", "RRULE:FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO", "EXDATE;TZID=Europe/Berlin:20270517T090000", "RDATE;TZID=Europe/Berlin:20261225T090000", "SUMMARY:Odd rule"]));
 	await put(env, key, "w.ics", body);

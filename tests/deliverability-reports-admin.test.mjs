@@ -165,7 +165,7 @@ test("a mailbox or alias already using the local part blocks the address", async
 	const result = await apply(f, true);
 	assert.deepEqual([result.kind, result.status, result.code], ["error", 409, "ADDRESS_TAKEN"]);
 	const g = await fixture(t, { mailbox: "kevin" });
-	g.raw.prepare("INSERT INTO mailbox_aliases (id, mailbox_id, domain_id, local_part, created_at) VALUES ('a1', 'mb1', 'd1', 'Mailorb-Reports', ?)").run(seconds(new Date()));
+	g.raw.prepare("INSERT INTO mailbox_aliases (id, mailbox_id, domain_id, local_part, created_at) VALUES ('a1', 'mb1', 'd1', 'Mailstorm-Reports', ?)").run(seconds(new Date()));
 	assert.equal((await admin.updateReports(g.env, g.domain, { enabled: true }, g.deps)).code, "ADDRESS_TAKEN");
 });
 

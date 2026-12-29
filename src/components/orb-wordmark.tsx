@@ -49,7 +49,7 @@ export function OrbWordmark({ app = "mailorb", iconOnly = false, className, alt 
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
 				viewBox="0 0 262 120"
-				className={cn("h-8 w-auto shrink-0 text-fg", className)}
+				className={cn("h-8 w-auto max-w-none shrink-0 text-fg", className)}
 				role={alt ? "img" : undefined}
 				aria-label={alt}
 				aria-hidden={alt ? undefined : true}
@@ -72,7 +72,7 @@ export function OrbWordmark({ app = "mailorb", iconOnly = false, className, alt 
 			<svg
 				xmlns="http://www.w3.org/2000/svg"
 				viewBox="0 6 363 108"
-				className={cn("h-8 w-auto shrink-0 text-fg", className)}
+				className={cn("h-8 w-auto max-w-none shrink-0 text-fg", className)}
 				role={alt ? "img" : undefined}
 				aria-label={alt}
 				aria-hidden={alt ? undefined : true}
@@ -97,12 +97,12 @@ export function OrbWordmark({ app = "mailorb", iconOnly = false, className, alt 
 			<img
 				src={`/brand/${app}-wordmark-light.webp`}
 				alt={alt ?? app}
-				className={cn("h-8 w-auto shrink-0 object-contain dark:hidden", className)}
+				className={cn("h-8 w-auto max-w-none shrink-0 object-contain dark:hidden", className)}
 			/>
 			<img
 				src={`/brand/${app}-wordmark-dark.webp`}
 				alt={alt ?? app}
-				className={cn("hidden h-8 w-auto shrink-0 object-contain dark:block", className)}
+				className={cn("hidden h-8 w-auto max-w-none shrink-0 object-contain dark:block", className)}
 			/>
 		</>
 	);

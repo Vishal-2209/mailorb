@@ -371,7 +371,7 @@ export function schemaTableNames(source) {
  * Tables an app owns (`mailstorm.tables`): only apps own tables, a table has one owner, and each one is in the
  * schema. Whatever no app claims stays core's.
  */
-export function validateOwnedTables(catalog, schemaTables) {
+export function validateOwnedTables(catalog, schemaTables, migrationFiles = new Map()) {
 	const known = new Set(schemaTables);
 	const owners = new Map();
 	for (const plugin of catalog) {
@@ -379,8 +379,10 @@ export function validateOwnedTables(catalog, schemaTables) {
 		if (plugin.kind !== "app") throw new Error(`Plugin ${plugin.id} lists tables, but only an app can own tables`);
 		if (!Array.isArray(plugin.tables) || plugin.tables.some((table) => typeof table !== "string")) throw new Error(`App ${plugin.id}: tables must be a list of table names`);
 		for (const file of plugin.files ?? []) if (!plugin.tables.includes(file.table) || typeof file.column !== "string") throw new Error(`App ${plugin.id}: files must name a column of one of its own tables`);
+		const pluginSql = (migrationFiles.get(plugin.id)?.sqlite ?? []).flatMap((f) => f.statements).join("\n").toLowerCase();
 		for (const table of plugin.tables) {
-			if (!known.has(table)) throw new Error(`App ${plugin.id} owns the table "${table}", which is not in the schema`);
+			const definedInMigration = new RegExp(`create\\s+table\\s+(?:if\\s+not\\s+exists\\s+)?[\`"]?${table.toLowerCase()}[\`"]?\\b`).test(pluginSql);
+			if (!known.has(table) && !definedInMigration) throw new Error(`App ${plugin.id} owns the table "${table}", which is not in the schema`);
 			const clash = owners.get(table);
 			if (clash && clash !== plugin.id) throw new Error(`Apps ${clash} and ${plugin.id} both own the table "${table}"`);
 			owners.set(table, plugin.id);

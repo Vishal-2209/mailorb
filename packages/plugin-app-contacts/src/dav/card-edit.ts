@@ -1,8 +1,8 @@
 import { isDavAddress } from "@mailorb/plugin-sdk/host/lib/dav/address";
 
 /**
- * Edits of a stored vCard made on the Mailorb side (spec 8.4): a new card, a new name, one address less. Every other
- * line is returned byte for byte (folds, line endings, groups, parameters), so what a phone stored and Mailorb does
+ * Edits of a stored vCard made on the Mailstorm side (spec 8.4): a new card, a new name, one address less. Every other
+ * line is returned byte for byte (folds, line endings, groups, parameters), so what a phone stored and Mailstorm does
  * not model (phone numbers, photos, custom properties) survives.
  */
 
@@ -86,10 +86,10 @@ function fold(line: string, eol = "\r\n"): string {
 	return out;
 }
 
-/** A new 3.0 card for a contact created in Mailorb; a contact without a name is named after its address (FN is required). */
+/** A new 3.0 card for a contact created in Mailstorm; a contact without a name is named after its address (FN is required). */
 export function buildCard(input: { uid: string; name: string | null; email: string }): string {
 	const name = input.name?.trim() || input.email;
-	return ["BEGIN:VCARD", "VERSION:3.0", "PRODID:-//Mailorb//Contacts//EN", `UID:${escapeText(input.uid)}`, `FN:${escapeText(name)}`, `N:${structuredName(name)}`, `EMAIL;TYPE=INTERNET:${input.email}`, "END:VCARD", ""].map((line) => fold(line)).join("\r\n");
+	return ["BEGIN:VCARD", "VERSION:3.0", "PRODID:-//Mailstorm//Contacts//EN", `UID:${escapeText(input.uid)}`, `FN:${escapeText(name)}`, `N:${structuredName(name)}`, `EMAIL;TYPE=INTERNET:${input.email}`, "END:VCARD", ""].map((line) => fold(line)).join("\r\n");
 }
 
 /** Index of the closing `END:VCARD`, or -1. */
@@ -147,7 +147,7 @@ export function removeCardEmail(body: string, address: string): string {
 	return entries.filter((entry) => !gone.has(entry)).map((entry) => entry.raw).join("");
 }
 
-/** The properties a card made by Mailorb holds; a card with anything else (or any EMAIL) is somebody's, and is never deleted for that. */
+/** The properties a card made by Mailstorm holds; a card with anything else (or any EMAIL) is somebody's, and is never deleted for that. */
 const BARE = new Set(["BEGIN", "END", "VERSION", "PRODID", "UID", "FN", "N", "REV"]);
 
 /** Whether a card holds nothing but FN, N, UID, VERSION, PRODID and REV (and its BEGIN and END): no address, no phone number, no custom property. */

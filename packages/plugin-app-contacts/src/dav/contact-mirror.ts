@@ -63,7 +63,7 @@ export const unlinkCardStatement = (db: Db, userId: string, cardId: string) => d
 /**
  * Which of `among` are the owner's own personal addresses (every personal mailbox, its aliases and, for a mailbox on all
  * domains, its address on each). A card never makes or names a contact for one of them, and neither does seeding: the
- * account's name and its own contacts are managed in Mailorb (`syncPersonalIdentity`), DAV does not rename the account.
+ * account's name and its own contacts are managed in Mailstorm (`syncPersonalIdentity`), DAV does not rename the account.
  * One statement settles the usual case (no address in `among` has the local part of a personal mailbox or alias); only
  * then are the full address lists read.
  */

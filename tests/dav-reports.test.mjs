@@ -120,7 +120,7 @@ test("the calendar collection carries the properties clients ask for", async (t)
 	assert.equal(response.status, 207);
 	const text = await response.text();
 	assert.match(text, /<D:resourcetype><D:collection\/><C:calendar\/><\/D:resourcetype>/);
-	assert.match(text, /<D:displayname>Mailorb<\/D:displayname>/);
+	assert.match(text, /<D:displayname>Mailstorm<\/D:displayname>/);
 	assert.match(text, /<C:supported-calendar-component-set><C:comp name="VEVENT"\/><\/C:supported-calendar-component-set>/);
 	assert.match(text, /<C:max-resource-size>1048576<\/C:max-resource-size>/);
 	assert.match(text, /<C:min-date-time>19000101T000000Z<\/C:min-date-time><C:max-date-time>22000101T000000Z<\/C:max-date-time>/);
@@ -160,7 +160,7 @@ test("GET serves the event with its ETag; If-None-Match gives 304 and HEAD has n
 	const etag = response.headers.get("ETag");
 	assert.match(etag, /^"\d+"$/);
 	const body = await response.text();
-	assert.match(body, /^BEGIN:VCALENDAR\r\nVERSION:2\.0\r\nPRODID:-\/\/Mailorb\/\/Calendar\/\/EN\r\n/);
+	assert.match(body, /^BEGIN:VCALENDAR\r\nVERSION:2\.0\r\nPRODID:-\/\/Mailstorm\/\/Calendar\/\/EN\r\n/);
 	assert.match(body, /UID:e1@mailstorm\r\n/);
 	assert.match(body, /DTSTART:20261102T170000Z\r\n/);
 	assert.match(body, /SUMMARY:Standup\\, daily\r\n/);
@@ -181,7 +181,7 @@ test("GET serves the event with its ETag; If-None-Match gives 304 and HEAD has n
 	assert.equal(head.headers.get("ETag"), etag);
 });
 
-test("a Mailorb-side edit changes the ETag; a reminder bookkeeping update does not", async (t) => {
+test("a Mailstorm-side edit changes the ETag; a reminder bookkeeping update does not", async (t) => {
 	const { env, key, sql } = await fixture(t);
 	addEvent(sql, { id: "e1" });
 	const first = (await call(env, "GET", `${CAL}e1.ics`, { key })).headers.get("ETag");

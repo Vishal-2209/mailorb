@@ -1,0 +1,1 @@
+-- Plugin-owned tables are created in 0001_docs.sql.

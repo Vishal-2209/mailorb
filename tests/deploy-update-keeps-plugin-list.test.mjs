@@ -53,7 +53,7 @@ test("an update replaces the tree but keeps the installation's plugin list and t
 	assert.equal(readFileSync(join(install, "app.txt"), "utf8"), "v2");
 	assert.equal(readFileSync(join(install, "mailstorm.config.json"), "utf8"), list);
 	assert.match(git(install, "ls-files"), /mailstorm\.config\.json/);
-	assert.match(git(install, "log", "-1", "--format=%s"), /^Update Mailorb from/);
+	assert.match(git(install, "log", "-1", "--format=%s"), /^Update Mailstorm from/);
 });
 
 test("a second update to the same target changes nothing and makes no commit, so no extra build starts", () => {

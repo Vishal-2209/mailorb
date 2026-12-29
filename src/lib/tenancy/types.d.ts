@@ -44,3 +44,14 @@ export interface TenantConfig {
 	createdAt: number;
 	updatedAt: number;
 }
+
+export interface TenantSummary {
+	id: string;
+	slug: string;
+	name: string;
+	storageProvider: TenantStorageConfig["provider"];
+	bucket: string | null;
+	domains: string[];
+	status: TenantStatus;
+	createdAt: number;
+}

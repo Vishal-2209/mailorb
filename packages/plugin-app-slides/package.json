@@ -1,0 +1,50 @@
+{
+	"name": "@mailorb/plugin-app-slides",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./pages": "./src/pages.tsx",
+		"./routes": "./src/routes.ts"
+	},
+	"mailstorm": {
+		"id": "app-slides",
+		"name": "Slideorb",
+		"kind": "app",
+		"description": "Design slide decks with layouts, speaker notes, full-screen present mode, and HTML export.",
+		"author": "Mailorb",
+		"repository": "Vishal-2209/mailorb",
+		"mailstorm": ">=0.5.0",
+		"sdk": "^1.0.0",
+		"isolated": true,
+		"tables": [
+			"slides_decks",
+			"slides_versions",
+			"slides_comments"
+		],
+		"app": {
+			"href": "/slides",
+			"menu": true,
+			"order": 68,
+			"routes": [
+				"slides"
+			],
+			"pages": [
+				"/slides",
+				"/s"
+			],
+			"icon": "icon.webp"
+		}
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"peerDependencies": {
+		"next": "*",
+		"react": "*",
+		"react-dom": "*",
+		"zod": "*"
+	},
+	"license": "AGPL-3.0-only"
+}

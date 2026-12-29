@@ -13,8 +13,14 @@ const CACHE_MS = 15_000;
 export function isEnabledIn(states: Map<string, PluginState>, id: string): boolean {
 	return states.get(resolveAlias(id))?.enabled ?? true;
 }
-// Per process or isolate, keyed by binding so tests and multiple databases never share answers.
+// Per process or isolate, keyed by binding AND tenant id so tests and multiple workspaces never share answers.
 const cache = new WeakMap<object, { at: number; states: Map<string, PluginState> }>();
+const tenantCache = new Map<string, { at: number; states: Map<string, PluginState> }>();
+
+function tenantStateKey(env: CloudflareEnv): string | null {
+	const raw = (env as unknown as Record<string, unknown>).MAILSTORM_TENANT_ID;
+	return typeof raw === "string" && raw ? raw : null;
+}
 
 /** Why this plugin cannot run with the settings at hand; null when it can, or when it does not say. */
 export function configErrorOf(env: CloudflareEnv, id: string): string | null {
@@ -37,7 +43,8 @@ function blockIncomplete(env: CloudflareEnv, states: Map<string, PluginState>): 
 
 /** Saved plugin states, with incomplete plugins off. A database without the table means every other plugin is on. */
 export async function getPluginStates(env: CloudflareEnv): Promise<Map<string, PluginState>> {
-	const cached = cache.get(env.DB);
+	const tKey = tenantStateKey(env);
+	const cached = tKey ? tenantCache.get(tKey) : cache.get(env.DB);
 	if (cached && Date.now() - cached.at < CACHE_MS) return cached.states;
 	let states = new Map<string, PluginState>();
 	try {
@@ -52,12 +59,16 @@ export async function getPluginStates(env: CloudflareEnv): Promise<Map<string, P
 		if (!isMissingTableError(error)) console.error("Reading plugin states failed", error);
 	}
 	blockIncomplete(env, states);
-	cache.set(env.DB, { at: Date.now(), states });
+	const entry = { at: Date.now(), states };
+	if (tKey) tenantCache.set(tKey, entry);
+	else cache.set(env.DB, entry);
 	return states;
 }
 
 export async function savePluginState(env: CloudflareEnv, pluginId: string, patch: Partial<typeof pluginStates.$inferInsert>): Promise<void> {
 	const values = { enabled: true, ...patch, pluginId, updatedAt: new Date() };
 	await getDb(env).insert(pluginStates).values(values).onConflictDoUpdate({ target: pluginStates.pluginId, set: { ...patch, updatedAt: values.updatedAt } });
+	const tKey = tenantStateKey(env);
+	if (tKey) tenantCache.delete(tKey);
 	cache.delete(env.DB);
 }

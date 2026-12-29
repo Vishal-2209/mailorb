@@ -60,7 +60,7 @@ test("JMAP Id[Boolean] sets are read as maps and as plain lists", () => {
 	assert.deepEqual(idSetToList([1, "a"]), ["a"]);
 });
 
-test("only the keywords Mailorb stores as columns are mapped", () => {
+test("only the keywords Mailstorm stores as columns are mapped", () => {
 	assert.deepEqual(importFlags({ $seen: true, $draft: true }), { read: true, starred: false });
 	assert.deepEqual(importFlags({ $flagged: true }), { read: false, starred: true });
 	assert.deepEqual(importFlags(["$draft", "$seen", "$flagged"]), { read: true, starred: true });
@@ -137,7 +137,7 @@ test("the one-element form asks whether the header is present at all", () => {
 	assert.deepEqual(renderFilter({ header: ["Message-ID"] }).params, []);
 });
 
-test("a header Mailorb cannot answer is an unsupportedFilter error, not a match-all (RFC 8620 §5.5)", () => {
+test("a header Mailstorm cannot answer is an unsupportedFilter error, not a match-all (RFC 8620 §5.5)", () => {
 	for (const header of [["X-Unknown"], ["X-Mailer", "Flectar"], ["Reply-To", "someone@example.com"]]) {
 		assert.throws(() => filterToSql({ header }, writable), (error) => error.type === "unsupportedFilter", JSON.stringify(header));
 	}

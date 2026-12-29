@@ -20,7 +20,7 @@ const project = (row: EventRow) => [row.title, row.description, row.location, ro
 
 /**
  * SHA-256 of the projected fields of a resource's rows. Stored beside the body a client PUT: while the rows still hash to
- * the same value the body is exactly what the client sent, so it is served byte for byte; once a Mailorb-side edit
+ * the same value the body is exactly what the client sent, so it is served byte for byte; once a Mailstorm-side edit
  * changes a field, the next read merges that edit into the body (mergeCalendarBody).
  */
 export async function rowsHash(master: EventRow, overrides: EventRow[]): Promise<string> {
@@ -74,7 +74,7 @@ function mergeEvent(row: EventRow, resource: CalendarResource, stored: Component
 	for (const property of stored?.props ?? []) if (!MAPPED.has(property.name) || (keepRule && (property.name === "RRULE" || property.name === "EXDATE"))) lines.push(property.raw);
 	lines.push(...own, ...attendeeLines(row, stored), `SEQUENCE:${extra.sequence}`);
 	const alarms = stored?.children.map((child) => ({ ...child })) ?? [];
-	// A reminder set in Mailorb is the first alarm's trigger; without one the client's alarms are left alone.
+	// A reminder set in Mailstorm is the first alarm's trigger; without one the client's alarms are left alone.
 	if (extra.alarm && row.reminderMinutes !== null) {
 		const trigger = `TRIGGER:${row.reminderMinutes ? `-PT${row.reminderMinutes}M` : "PT0S"}`;
 		const first = alarms.findIndex((child) => child.name === "VALARM");
@@ -87,11 +87,11 @@ function mergeEvent(row: EventRow, resource: CalendarResource, stored: Component
 }
 
 /**
- * The stored body of a DAV event after a Mailorb-side edit (spec 7.3, second case): the client's own lines are kept, the
+ * The stored body of a DAV event after a Mailstorm-side edit (spec 7.3, second case): the client's own lines are kept, the
  * properties the rows own (summary, description, location, start, end, repeat, exclusions, guests, status) are rewritten
  * from the rows, SEQUENCE goes up by one and LAST-MODIFIED and DTSTAMP are the rows' update time. Override VEVENTs are rebuilt
  * from the override rows, keeping the client's other lines for the same RECURRENCE-ID; overrides whose rows are gone are
- * dropped; a zone the rows now use gets its VTIMEZONE. A first reminder set in Mailorb becomes the first alarm's trigger.
+ * dropped; a zone the rows now use gets its VTIMEZONE. A first reminder set in Mailstorm becomes the first alarm's trigger.
  * Null when the stored text cannot be read, so the caller generates the body from the rows instead.
  */
 export function mergeCalendarBody(storedBody: string, resource: CalendarResource, userZone?: string | null): string | null {

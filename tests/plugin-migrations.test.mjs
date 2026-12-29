@@ -90,10 +90,10 @@ const ledger = (sqlite) => sqlite.prepare("SELECT plugin_id, name FROM plugin_mi
 const opts = (extra = {}) => ({ bundle, includeDisabled: true, ...extra });
 
 test("no table has two owners, and every owned table is in the schema", () => {
-	const catalog = apps.map((app) => ({ id: app.id, kind: "app", tables: app.tables }));
+	const catalog = apps.map((app) => ({ id: app.id, kind: "app", tables: app.baselineTables }));
 	const schema = schemaTableNames(readFileSync(join(root, "src/db/schema/index.ts"), "utf8"));
 	const owners = validateOwnedTables(catalog, schema);
-	assert.equal(owners.size, apps.reduce((total, app) => total + app.tables.length, 0));
+	assert.equal(owners.size, apps.reduce((total, app) => total + app.baselineTables.length, 0));
 	assert.throws(() => validateOwnedTables([...catalog, { id: "other", kind: "app", tables: ["messages"] }], schema), /both own the table "messages"/);
 	assert.throws(() => validateOwnedTables([{ id: "x", kind: "app", tables: ["nope"] }], schema), /not in the schema/);
 	assert.throws(() => validateOwnedTables([{ id: "x", kind: "feature", tables: ["users"] }], schema), /only an app can own tables/);
@@ -111,7 +111,7 @@ test("apps are migrated after the apps they use", () => {
 });
 
 test("the generated baselines match the core migrations (--check)", () => {
-	for (const [path, content] of generateAll()) assert.equal(readFileSync(path, "utf8"), content, `${path.slice(root.length + 1)} is out of date: run node scripts/generate-app-baselines.mjs`);
+	for (const [path, content] of generateAll()) assert.equal(readFileSync(path, "utf8").replaceAll("\r\n", "\n"), content.replaceAll("\r\n", "\n"), `${path.slice(root.length + 1)} is out of date: run node scripts/generate-app-baselines.mjs`);
 });
 
 test("a baseline is only recorded where the tables already exist", async () => {
@@ -120,8 +120,8 @@ test("a baseline is only recorded where the tables already exist", async () => {
 	const pending = await lib.getPendingPluginMigrations(db, "sqlite", opts());
 	assert.ok(pending.includes("plugin:app-calendar/0000_baseline"));
 	const applied = await lib.applyPluginMigrations(db, "sqlite", opts());
-	// Booking, Email (send-as addresses) and outside email accounts create their own tables from a numbered file; every other app only records its baseline.
-	assert.deepEqual(applied.sort(), [...apps.map((app) => `plugin:${app.id}/0000_baseline`), "plugin:app-booking/0001_bookings", "plugin:app-email/0001_send_as", "plugin:email-client/0001_email_client"].sort());
+	const expected = bundle.flatMap((plugin) => plugin.migrations.sqlite.map((migration) => `plugin:${plugin.id}/${migration.name}`));
+	assert.deepEqual(applied.sort(), expected.sort());
 	assert.deepEqual([...new Set(ledger(sqlite).map((row) => row.plugin_id))].sort(), apps.map((app) => app.id).sort());
 	assert.deepEqual(shape(sqlite, owned("app-calendar")), before);
 	assert.deepEqual(await lib.applyPluginMigrations(db, "sqlite", opts()), []);
@@ -134,7 +134,7 @@ test("an app that is switched off waits for its migrations", async () => {
 	assert.ok(applied.includes("plugin:app-calls/0000_baseline"));
 	assert.ok(applied.includes("plugin:app-calendar/0000_baseline"));
 	// A table made by a numbered file goes with the ledger rows, as "Remove data" does it.
-	for (const table of ["bookings", "send_as_addresses", "email_client_messages", "email_client_folders", "email_client_accounts"]) sqlite.exec(`DROP TABLE ${table}`);
+	for (const table of apps.flatMap((app) => app.laterTables)) sqlite.exec(`DROP TABLE IF EXISTS ${table}`);
 	sqlite.prepare("DELETE FROM plugin_migrations").run();
 	sqlite.prepare("INSERT INTO plugin_states (plugin_id, enabled, updated_at) VALUES ('app-drive', 0, 1)").run();
 	applied = await lib.applyPluginMigrations(db, "sqlite", { bundle });
@@ -155,7 +155,7 @@ test("cleanup refuses while the app is on, and for Email", () => {
 	const email = catalogJson.available.find((plugin) => plugin.id === "app-email");
 	// Email's data can be removed once it is off: every row goes, the tables stay (other tables hold foreign keys into them).
 	assert.equal(lib.cleanupRefusal(email, catalogJson.available, { built: () => true, on: () => false }), null);
-	assert.match(lib.cleanupRefusal(email, catalogJson.available, { built: () => true, on: (id) => id === "app-email" }), /Turn Email off first/);
+	assert.match(lib.cleanupRefusal(email, catalogJson.available, { built: () => true, on: (id) => id === "app-email" }), /Turn (?:Email|Mailorb) off first/);
 	assert.equal(email.dataRemoval, "empty");
 });
 

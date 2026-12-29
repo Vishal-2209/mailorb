@@ -37,7 +37,7 @@ const { applyMigrations } = await load("migrate");
 
 const seconds = (date) => Math.floor(date.getTime() / 1000);
 const NOW = new Date("2025-11-19T12:00:00Z");
-const google = readFileSync(join(root, "tests/fixtures/dmarc/google.xml"), "utf8");
+const google = readFileSync(join(root, "tests/fixtures/dmarc/google.xml"), "utf8").replaceAll("\r\n", "\n");
 const withId = (xml, id) => xml.replace("<report_id>13993201926883216094</report_id>", `<report_id>${id}</report_id>`);
 
 function mime({ attachment, text = "DMARC aggregate report" }) {
@@ -366,7 +366,7 @@ test("matchReportAddress finds only the reserved local part on a domain with rep
 	const f = await fixture(t);
 	assert.equal(REPORT_ADDRESS_LOCAL_PART, "mailstorm-reports");
 	assert.deepEqual(await matchReportAddress(f.env, "mailstorm-reports@example.com"), { domainId: "d1", hostname: "example.com" });
-	assert.deepEqual(await matchReportAddress(f.env, "Mailorb-Reports@EXAMPLE.com"), { domainId: "d1", hostname: "example.com" });
+	assert.deepEqual(await matchReportAddress(f.env, "Mailstorm-Reports@EXAMPLE.com"), { domainId: "d1", hostname: "example.com" });
 	assert.equal(await matchReportAddress(f.env, "kevin@example.com"), null);
 	assert.equal(await matchReportAddress(f.env, "mailstorm-reports@other.org"), null, "reports not enabled for that domain");
 	assert.equal(await matchReportAddress(f.env, "mailstorm-reports@unknown.net"), null);
@@ -384,7 +384,7 @@ test("matchReportAddress is off when the migration has not been applied", async 
 test("the reserved local part is refused for a mailbox or alias only while reports are on for that domain", async (t) => {
 	const f = await fixture(t);
 	assert.equal(await isReportAddressReserved(f.env, "d1", "mailstorm-reports"), true);
-	assert.equal(await isReportAddressReserved(f.env, "d1", " Mailorb-Reports "), true);
+	assert.equal(await isReportAddressReserved(f.env, "d1", " Mailstorm-Reports "), true);
 	assert.equal(await isReportAddressReserved(f.env, "d1", "kevin"), false);
 	assert.equal(await isReportAddressReserved(f.env, "d2", "mailstorm-reports"), false, "reports were never turned on for d2");
 	const off = await fixture(t, { enabled: false });

@@ -14,7 +14,7 @@ after(() => rmSync(directory, { recursive: true, force: true }));
 const mocks = {
 	"@/lib/cloudflare": `export function getEnv() { return { INBOUND_WEBHOOK_SECRET: "secret" }; }`,
 	"@/lib/email/intake": `export async function intakeIncomingMail(env, input, actions) {
-		const marker = { "X-Mailorb-Forwarded": "v1.marker" };
+		const marker = { "X-Mailstorm-Forwarded": "v1.marker" };
 		await actions.forward("team@elsewhere.test", marker);
 		await actions.forward("archive@elsewhere.test", marker);
 		return { action: "store", rawR2Key: "k", forwardedTo: "team@elsewhere.test" };
@@ -62,14 +62,14 @@ function message() {
 test("/api/inbound lists every forward intake asked for", async () => {
 	const response = await POST(new Request("https://mail.example.com/api/inbound", {
 		method: "POST",
-		headers: { "X-Mailorb-From": "sender@example.org", "X-Mailorb-To": "me@one.test", "X-Mailorb-Signature": "s" },
+		headers: { "X-Mailstorm-From": "sender@example.org", "X-Mailstorm-To": "me@one.test", "X-Mailstorm-Signature": "s" },
 		body: "Subject: hi\r\n\r\nbody\r\n",
 	}));
 	const decision = await response.json();
 	assert.deepEqual(decision.forwardToAll, ["team@elsewhere.test", "archive@elsewhere.test"]);
 	// Relays deployed before forwardToAll keep getting the same forwardTo as before.
 	assert.equal(decision.forwardTo, "archive@elsewhere.test");
-	assert.deepEqual(decision.forwardHeaders, { "X-Mailorb-Forwarded": "v1.marker" });
+	assert.deepEqual(decision.forwardHeaders, { "X-Mailstorm-Forwarded": "v1.marker" });
 });
 
 test("the relay forwards to every destination, and one failure does not stop the next", async (t) => {
@@ -78,7 +78,7 @@ test("the relay forwards to every destination, and one failure does not stop the
 		action: "store",
 		forwardTo: "archive@elsewhere.test",
 		forwardToAll: ["team@elsewhere.test", "archive@elsewhere.test"],
-		forwardHeaders: { "X-Mailorb-Forwarded": "v1.marker" },
+		forwardHeaders: { "X-Mailstorm-Forwarded": "v1.marker" },
 	}));
 	const msg = message();
 	const forward = msg.forward;

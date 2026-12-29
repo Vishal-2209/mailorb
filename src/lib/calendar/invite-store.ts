@@ -158,7 +158,7 @@ export async function registerInboundInvite(env: CloudflareEnv, input: { userId:
 			await applyInviteReply(env, input.userId, input.senderAddress, invite);
 			return;
 		}
-		// Mailorb writes UID <event id>@mailstorm; an invitation you sent yourself is already your own event.
+		// Mailstorm writes UID <event id>@mailstorm; an invitation you sent yourself is already your own event.
 		const ownId = invite.uid.endsWith("@mailstorm") ? invite.uid.slice(0, -"@mailstorm".length) : null;
 		if (ownId) {
 			const [own] = await db.select({ id: calendarEvents.id }).from(calendarEvents).where(and(eq(calendarEvents.id, ownId), eq(calendarEvents.userId, input.userId))).limit(1);

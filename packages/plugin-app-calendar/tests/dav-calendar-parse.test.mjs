@@ -156,7 +156,7 @@ test("VTIMEZONE, ATTACH, URL and a second VALARM are ignored and nothing is fetc
 			vevent(["DTSTART:20261102T170000Z", "ATTACH;VALUE=URI:http://attach.invalid/a.pdf", "URL:http://url.invalid/", "CONFERENCE;VALUE=URI:http://meet.invalid/x", "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT10M", "DESCRIPTION:x", "END:VALARM", "BEGIN:VALARM", "ACTION:AUDIO", "TRIGGER:-PT1H", "END:VALARM"]),
 		);
 		const result = ok(parse(body));
-		assert.equal("reminderMinutes" in result.master, false, "alarms never set a Mailorb reminder");
+		assert.equal("reminderMinutes" in result.master, false, "alarms never set a Mailstorm reminder");
 	} finally {
 		globalThis.fetch = realFetch;
 	}

@@ -41,11 +41,11 @@ export const calendarToolDescriptions: Record<CalendarToolName, string> = {
 	get_schedule: "List the user's calendar events and recurring occurrences in an ISO 8601 time range, up to 90 days.",
 	search_events: "Search event title, description, and location in an ISO 8601 time range, up to 90 days.",
 	get_event: "Get an event or recurring occurrence by ID. Returns its series ID for edits.",
-	create_event: "Create an event in the user's personal calendar. In chat this only proposes the event: nothing is saved until the user approves it at the returned reviewUrl in Mailorb. Elsewhere it saves immediately. Attendees are recorded but invitations are not sent.",
-	update_events: "Propose changes to up to 20 owned event series by series ID. Nothing changes until the user approves it at the returned reviewUrl in Mailorb; changes apply to whole series and no invitations are sent.",
-	delete_events: "Propose deleting up to 20 owned event series by series ID. Nothing is deleted until the user approves it at the returned reviewUrl in Mailorb; no cancellations are sent.",
+	create_event: "Create an event in the user's personal calendar. In chat this only proposes the event: nothing is saved until the user approves it at the returned reviewUrl in Mailstorm. Elsewhere it saves immediately. Attendees are recorded but invitations are not sent.",
+	update_events: "Propose changes to up to 20 owned event series by series ID. Nothing changes until the user approves it at the returned reviewUrl in Mailstorm; changes apply to whole series and no invitations are sent.",
+	delete_events: "Propose deleting up to 20 owned event series by series ID. Nothing is deleted until the user approves it at the returned reviewUrl in Mailstorm; no cancellations are sent.",
 	find_free_time: "Find available slots using the user's events in an ISO 8601 time range, up to 90 days. Returns UTC instants.",
-	get_calendars: "List the calendars available here. Mailorb currently has one personal calendar per user.",
+	get_calendars: "List the calendars available here. Mailstorm currently has one personal calendar per user.",
 };
 
 export const CALENDAR_TOOL_NAMES = Object.keys(calendarToolSchemas) as CalendarToolName[];
@@ -87,7 +87,7 @@ export async function runCalendarTool(context: CalendarToolContext, name: Calend
 		const count = ((input.updates ?? input.eventIds) as unknown[] | undefined)?.length ?? 1;
 		return {
 			status: "confirmation_required",
-			message: `${count} event series would be ${name === "delete_events" ? "deleted" : name === "create_event" ? "created" : "changed"}. Nothing happened yet: ask the user to review and approve it in Mailorb.`,
+			message: `${count} event series would be ${name === "delete_events" ? "deleted" : name === "create_event" ? "created" : "changed"}. Nothing happened yet: ask the user to review and approve it in Mailstorm.`,
 			reviewUrl: `/agent/calendar-review?token=${encodeURIComponent(token)}`,
 			expiresInMinutes: 15,
 		};

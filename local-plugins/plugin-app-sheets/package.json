@@ -1,0 +1,61 @@
+{
+	"name": "@mailorb/plugin-app-sheets",
+	"version": "0.2.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./pages": "./src/pages.tsx",
+		"./routes": "./src/routes.ts",
+		"./ui": "./src/ui.tsx"
+	},
+	"mailstorm": {
+		"id": "app-sheets",
+		"name": "Sheetorb",
+		"kind": "app",
+		"description": "Spreadsheets you can share, with live calculation, charts, pivot tables, history and reviewed imports from Mail.",
+		"author": "Cowork Inc / Mailorb",
+		"repository": "Vishal-2209/mailorb",
+		"mailstorm": ">=0.5.0",
+		"sdk": "^1.0.0",
+		"isolated": true,
+		"uses": {
+			"app-email": "^1.0.0"
+		},
+		"capabilities": [
+			"realtime"
+		],
+		"tables": [
+			"sheets_workbooks",
+			"sheets_blocks",
+			"sheets_ops",
+			"sheets_access",
+			"sheets_comments",
+			"sheets_proposals",
+			"sheets_presence"
+		],
+		"app": {
+			"href": "/sheets",
+			"menu": true,
+			"order": 65,
+			"routes": [
+				"sheets"
+			],
+			"pages": [
+				"/sheets"
+			],
+			"icon": "icon.webp"
+		}
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"peerDependencies": {
+		"drizzle-orm": "*",
+		"next": "*",
+		"react": "*",
+		"react-dom": "*",
+		"zod": "*"
+	},
+	"license": "MIT"
+}

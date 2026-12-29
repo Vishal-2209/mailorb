@@ -91,8 +91,8 @@ export function buildRestorePreview(input: { document: DatabaseBackupDocument; c
 		}
 	}
 	if (header) {
-		if (compareVersions(header.mailstorm, current.mailstorm) > 0) conflicts.push({ id: "newer:core", appId: null, kind: "newer", message: `The backup was made on Mailorb ${header.mailstorm}; this installation is ${current.mailstorm}.`, options: [{ id: "fix-first", label: "Update Mailorb, then restore again", recommended: true }, { id: "drop-fields", label: "Restore anyway and drop the fields this version does not have" }, cancel] });
-		else if (compareVersions(header.mailstorm, current.mailstorm) < 0) conflicts.push({ id: "older:core", appId: null, kind: "older", message: `The backup was made on Mailorb ${header.mailstorm}; this installation is ${current.mailstorm}.`, options: [{ id: "migrate-after", label: "Restore, then run the pending migrations (automatic)", recommended: true }, cancel] });
+		if (compareVersions(header.mailstorm, current.mailstorm) > 0) conflicts.push({ id: "newer:core", appId: null, kind: "newer", message: `The backup was made on Mailstorm ${header.mailstorm}; this installation is ${current.mailstorm}.`, options: [{ id: "fix-first", label: "Update Mailstorm, then restore again", recommended: true }, { id: "drop-fields", label: "Restore anyway and drop the fields this version does not have" }, cancel] });
+		else if (compareVersions(header.mailstorm, current.mailstorm) < 0) conflicts.push({ id: "older:core", appId: null, kind: "older", message: `The backup was made on Mailstorm ${header.mailstorm}; this installation is ${current.mailstorm}.`, options: [{ id: "migrate-after", label: "Restore, then run the pending migrations (automatic)", recommended: true }, cancel] });
 	}
 	for (const file of input.files ?? []) {
 		if (!file.missing.length) continue;

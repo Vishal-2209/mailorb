@@ -155,8 +155,8 @@ const identifier = (id) => id.replace(/-(\w)/g, (_, letter) => letter.toUpperCas
 async function main() {
 	// A plugin that needs another by an old id keeps working: the dependency is read as the current id.
 	const catalog = renameDependencies(readCatalog());
-	validateOwnedTables(catalog, schemaTableNames(readFileSync(join(root, "src", "db", "schema", "index.ts"), "utf8")));
 	const migrationFiles = new Map(catalog.map((plugin) => [plugin.id, readMigrationFiles(plugin)]));
+	validateOwnedTables(catalog, schemaTableNames(readFileSync(join(root, "src", "db", "schema", "index.ts"), "utf8")), migrationFiles);
 	for (const plugin of catalog) checkMigrationFiles(plugin, migrationFiles.get(plugin.id));
 	const listPath = join(root, "mailstorm.config.json");
 	let list = null;

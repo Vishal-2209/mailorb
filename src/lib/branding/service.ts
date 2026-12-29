@@ -21,7 +21,7 @@ export async function getBranding(env: CloudflareEnv): Promise<Branding> {
 			.where(eq(appSettings.id, APP_SETTINGS_ID))
 			.limit(1);
 		const rawName = settings?.appName?.trim();
-		const isDefaultLegacy = !rawName || rawName === "Mailorb" || rawName === `Mail${"flare"}` || rawName === `Mail${"ora"}`;
+		const isDefaultLegacy = !rawName || rawName === "Mailstorm" || rawName === `Mail${"flare"}` || rawName === `Mail${"ora"}`;
 		return {
 			appName: isDefaultLegacy ? DEFAULT_APP_NAME : rawName,
 			hasCustomIcon: !!settings?.iconKey,

@@ -51,11 +51,11 @@ const phoneCard = [
 
 const lines = (body) => body.split("\r\n");
 
-test("a card made by Mailorb is a 3.0 card the reader accepts, with N split on the last space", () => {
+test("a card made by Mailstorm is a 3.0 card the reader accepts, with N split on the last space", () => {
 	const body = buildCard({ uid: "mf-1", name: "Ann Marie Lee", email: "ann@example.test" });
 	assert.match(body, /^BEGIN:VCARD\r\nVERSION:3\.0\r\n/);
 	assert.ok(body.endsWith("END:VCARD\r\n"));
-	assert.ok(body.includes("\r\nPRODID:-//Mailorb//Contacts//EN\r\n"));
+	assert.ok(body.includes("\r\nPRODID:-//Mailstorm//Contacts//EN\r\n"));
 	assert.ok(body.includes("\r\nN:Lee;Ann Marie;;;\r\n"));
 	assert.ok(body.includes("\r\nEMAIL;TYPE=INTERNET:ann@example.test\r\n"));
 	assert.deepEqual(parseCard(body), { uid: "mf-1", version: "3.0", fn: "Ann Marie Lee", emails: ["ann@example.test"], group: false });

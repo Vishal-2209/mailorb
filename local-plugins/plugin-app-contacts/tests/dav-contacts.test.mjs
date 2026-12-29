@@ -139,12 +139,12 @@ test("an address taken off a card is unlinked and the contact stays; a replaced 
 
 test("a name that is no name is not copied: empty, an address, or over 100 characters", async (t) => {
 	const { env, key, sql } = await fixture(t);
-	addContact(sql, "keep@example.test", { name: "Mailorb Name" });
+	addContact(sql, "keep@example.test", { name: "Mailstorm Name" });
 	addContact(sql, "long@example.test", { name: "Short" });
 	await putCard(env, key, "a.vcf", vcard(["EMAIL:keep@example.test"], { uid: "a" }));
 	await putCard(env, key, "b.vcf", vcard(["EMAIL:addr@example.test"], { uid: "b" }));
 	await putCard(env, key, "c.vcf", vcard([`FN:${"x".repeat(101)}`, "EMAIL:long@example.test"], { uid: "c" }));
-	assert.equal(contact(sql, "keep@example.test").display_name, "Mailorb Name");
+	assert.equal(contact(sql, "keep@example.test").display_name, "Mailstorm Name");
 	assert.equal(contact(sql, "addr@example.test").display_name, null);
 	assert.equal(contact(sql, "long@example.test").display_name, "Short");
 	assert.equal(card(sql, "c.vcf").fn.length, 101, "the card itself keeps the whole name");
@@ -224,7 +224,7 @@ test("DAV never renames the account: a card listing the owner's addresses change
 	assert.deepEqual([contact(sql, "me2@example.test").display_name, contact(sql, "me2@example.test").dav_card_id], ["Me Renamed", card(sql, "me.vcf").id]);
 });
 
-// ---- Mailorb-side edits (the Contacts API hooks) ----
+// ---- Mailstorm-side edits (the Contacts API hooks) ----
 
 /** A fixture whose user already has an address book (their phone made the first CardDAV request, and seeding is over). */
 async function bookFixture(t, options) {
@@ -241,7 +241,7 @@ const cardRows = (sql) => sql.prepare("SELECT * FROM dav_cards ORDER BY name").a
 const logOf = (sql) => sql.prepare("SELECT object_key AS key, change_type AS type FROM dav_changes WHERE collection_id = 'card:u1' ORDER BY seq").all();
 const phone = (extra = []) => vcard(["N:Lee;Ann;Marie;Dr.;PhD", "FN:Dr. Ann Lee", "item1.EMAIL;type=INTERNET:ann@example.test", "item1.X-ABLabel:work", "EMAIL:ann@work.test", "TEL;type=CELL:+1 555 0100", "PHOTO;ENCODING=b;TYPE=JPEG:AAAA", "X-CUSTOM:kept", ...extra], { uid: "phone-1" });
 
-test("a contact created in Mailorb becomes a 3.0 card the phone can read, linked to it", async (t) => {
+test("a contact created in Mailstorm becomes a 3.0 card the phone can read, linked to it", async (t) => {
 	const { env, key, sql } = await bookFixture(t);
 	const contactRow = saved(sql, "ann@example.test", "Ann Marie Lee");
 	await mirrorContactSaved(env, "u1", contactRow);
@@ -249,7 +249,7 @@ test("a contact created in Mailorb becomes a 3.0 card the phone can read, linked
 	assert.equal(cardRows(sql).length, 1);
 	assert.equal(row.version, "3.0");
 	assert.ok(row.uid.startsWith("mf-") && row.name === `${row.uid}.vcf`);
-	assert.ok(row.body.includes("PRODID:-//Mailorb//Contacts//EN") && row.body.includes("FN:Ann Marie Lee") && row.body.includes("N:Lee;Ann Marie;;;") && row.body.includes("EMAIL;TYPE=INTERNET:ann@example.test"));
+	assert.ok(row.body.includes("PRODID:-//Mailstorm//Contacts//EN") && row.body.includes("FN:Ann Marie Lee") && row.body.includes("N:Lee;Ann Marie;;;") && row.body.includes("EMAIL;TYPE=INTERNET:ann@example.test"));
 	assert.equal(sql.prepare("SELECT dav_card_id FROM contacts WHERE id = ?").get(contactRow.id).dav_card_id, row.id);
 	assert.deepEqual(logOf(sql), [{ key: row.id, type: "created" }]);
 	const fetched = await get(env, key, row.name, BOOK);
@@ -447,7 +447,7 @@ test("two saves of the same new contact at once make one card", async (t) => {
 	assert.equal(contact(sql, "ann@example.test").dav_card_id, cardRows(sql)[0].id);
 });
 
-test("the quotas hold for Mailorb-made cards too: 5000 cards, 20 MB; the contact is saved either way", async (t) => {
+test("the quotas hold for Mailstorm-made cards too: 5000 cards, 20 MB; the contact is saved either way", async (t) => {
 	const { env, sql } = await bookFixture(t);
 	const insert = sql.prepare("INSERT INTO dav_cards (id, user_id, collection_id, name, uid, body, version, size, created_at, updated_at) VALUES (?, 'u1', 'card:u1', ?, ?, 'b', '3.0', 1, 1, 1)");
 	sql.exec("BEGIN");
@@ -463,7 +463,7 @@ test("the quotas hold for Mailorb-made cards too: 5000 cards, 20 MB; the contact
 	assert.equal(sql.prepare("SELECT count(*) AS n FROM dav_cards").get().n, 1, "no room for another card");
 });
 
-test("a Mailorb edit stays under 40 statements and 100 parameters", async (t) => {
+test("a Mailstorm edit stays under 40 statements and 100 parameters", async (t) => {
 	const { env, key, sql, stats } = await bookFixture(t);
 	await putCard(env, key, "many.vcf", vcard(["FN:Many", ...Array.from({ length: 20 }, (_, i) => `EMAIL:m${i}@example.test`)], { uid: "many" }));
 	for (const run of [() => mirrorContactSaved(env, "u1", saved(sql, "m0@example.test", "Renamed")), () => mirrorContactSaved(env, "u1", saved(sql, "new@example.test", "New")), () => mirrorContactDeleted(env, "u1", { email: "m1@example.test", davCardId: card(sql, "many.vcf").id })]) {
@@ -498,7 +498,7 @@ test("the first CardDAV request copies manual contacts into cards; collected add
 	assert.equal(contact(sql, "heard@example.test").dav_card_id, null);
 	assert.equal(contact(sql, "u2only@example.test", "u2").dav_card_id, null);
 	assert.ok(seededAt(sql));
-	assert.ok(cardRows(sql).every((row) => row.version === "3.0" && row.body.includes("PRODID:-//Mailorb//Contacts//EN")));
+	assert.ok(cardRows(sql).every((row) => row.version === "3.0" && row.body.includes("PRODID:-//Mailstorm//Contacts//EN")));
 	assert.equal(logOf(sql).filter((row) => row.type === "created").length, 3, "every seeded card is in the change log");
 });
 

@@ -8,7 +8,7 @@ import { mobilePrimaryActionAboveNavClass } from "@/components/page-header-utils
 import { DeviceSettings } from "@/components/settings/device-settings";
 import { SettingsPage } from "@/components/settings/settings-page";
 
-/** Phones and tablets signed in with the Mailorb app, plus QR/key pairing. */
+/** Phones and tablets signed in with the Mailstorm app, plus QR/key pairing. */
 export function DevicesPage() {
 	const { t } = useLanguage();
 	const [pairOpen, setPairOpen] = useState(false);

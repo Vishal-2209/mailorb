@@ -1,5 +1,5 @@
 /**
- * Imports a Google Takeout Gmail export (.mbox) into a Mailorb mailbox from the command line. The import
+ * Imports a Google Takeout Gmail export (.mbox) into a Mailstorm mailbox from the command line. The import
  * page (Settings → Import → Google Takeout) does the same in the browser, straight from the Takeout zip.
  *
  *   node scripts/import-gmail-takeout.mjs \
@@ -49,7 +49,7 @@ function prompt(question, { hidden = false } = {}) {
 	});
 }
 
-class MailorbClient {
+class MailstormClient {
 	constructor(baseUrl, token) {
 		this.baseUrl = baseUrl.replace(/\/$/, "");
 		this.token = token;
@@ -57,7 +57,7 @@ class MailorbClient {
 
 	static async signIn(baseUrl, email) {
 		const url = baseUrl.replace(/\/$/, "");
-		const password = process.env.MAILSTORM_PASSWORD || (await prompt(`Mailorb password for ${email}: `, { hidden: true }));
+		const password = process.env.MAILSTORM_PASSWORD || (await prompt(`Mailstorm password for ${email}: `, { hidden: true }));
 		const login = await fetch(`${url}/api/auth/login`, {
 			method: "POST",
 			headers: { "Content-Type": "application/json", Origin: url },
@@ -78,7 +78,7 @@ class MailorbClient {
 			if (!verify.ok) throw new Error(`Two-factor verification failed (${verify.status}): ${data.error ?? ""}`);
 		}
 		if (!data.token) throw new Error("Sign-in returned no session token");
-		return new MailorbClient(url, data.token);
+		return new MailstormClient(url, data.token);
 	}
 
 	async request(path, init = {}) {
@@ -170,8 +170,8 @@ async function main() {
 	if (!dryRun) {
 		if (!values.url || !values.mailbox) throw new Error("--url and --mailbox are required");
 		client = process.env.MAILSTORM_TOKEN
-			? new MailorbClient(values.url, process.env.MAILSTORM_TOKEN)
-			: await MailorbClient.signIn(values.url, values.email ?? values.mailbox);
+			? new MailstormClient(values.url, process.env.MAILSTORM_TOKEN)
+			: await MailstormClient.signIn(values.url, values.email ?? values.mailbox);
 		mailboxId = (await client.findMailbox(values.mailbox)).id;
 		console.log(`Importing ${values.file} (${formatBytes(fileSize)}) into ${values.mailbox} (${mailboxId})`);
 	}
@@ -201,7 +201,7 @@ async function main() {
 	console.log(`\n\n${summary.read} messages in file.`);
 	for (const [key, count] of Object.entries(summary.destinations).sort((a, b) => b[1] - a[1])) console.log(`  ${String(count).padStart(7)}  ${key}`);
 	if (summary.ignored) console.log(`  ${summary.ignored} spam/trash messages skipped by option`);
-	if (summary.tooLarge) console.log(`  ${summary.tooLarge} messages over 24 MB skipped (Mailorb's upload size limit)`);
+	if (summary.tooLarge) console.log(`  ${summary.tooLarge} messages over 24 MB skipped (Mailstorm's upload size limit)`);
 	if (!dryRun) {
 		console.log(`Imported ${summary.imported}, skipped ${summary.skipped} (already present).`);
 		if (summary.failed) {

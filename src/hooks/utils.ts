@@ -180,7 +180,7 @@ export function patchMessageFieldsInCaches(
 	const targetsById = new Map(targets.map((target) => [target.id, target.threadUnread]));
 	const ids = new Set(patches.keys());
 	invalidateMessageListRequests();
-	for (const [key, response] of messageListCache) {
+	for (const [key, response] of [...messageListCache]) {
 		if (!response.messages?.some((message) => patches.has(message.id)
 			|| message.threadMessageIds?.some((id) => ids.has(id))
 			|| targetsById.has(message.id))) continue;

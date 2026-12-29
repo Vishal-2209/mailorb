@@ -784,7 +784,7 @@ export const domainDeliverability = sqliteTable("domain_deliverability", {
 	alertEmail: bool("alert_email").notNull().default(false),
 	lastReportAt: timestamp("last_report_at"),
 	updatedAt: timestamp("updated_at").notNull().$defaultFn(() => new Date()),
-	/** The `_dmarc` record text Mailorb created because none existed, so turning reports off can remove it again (only while it is unchanged). */
+	/** The `_dmarc` record text Mailstorm created because none existed, so turning reports off can remove it again (only while it is unchanged). */
 	dmarcCreatedRecord: text("dmarc_created_record"),
 	/** TLS-RPT reporting (`_smtp._tls`) shares the DMARC report address, so it needs `reportsEnabled`. */
 	tlsRptEnabled: bool("tls_rpt_enabled").notNull().default(false),
@@ -1075,7 +1075,7 @@ export const calendarEvents = sqliteTable(
 		rrule: text("rrule"),
 		/** On an override row (one moved occurrence of a DAV series): the original start it replaces. */
 		recurrenceId: timestamp("recurrence_id"),
-		/** Id of the master row of the CalDAV resource this row belongs to; null for events made in Mailorb. */
+		/** Id of the master row of the CalDAV resource this row belongs to; null for events made in Mailstorm. */
 		davObjectId: text("dav_object_id"),
 		/** The CalDAV client sent a date without a time. Times are still stored midnight to midnight in the event zone. */
 		allDay: bool("all_day").notNull().default(false),
@@ -1181,7 +1181,7 @@ export const davCollections = sqliteTable(
 		color: text("color"),
 		description: text("description"),
 		sortOrder: integer("sort_order"),
-		/** JSON object of properties a client stored that Mailorb does not model, capped at 16 KiB by the writer. */
+		/** JSON object of properties a client stored that Mailstorm does not model, capped at 16 KiB by the writer. */
 		deadProps: text("dead_props").notNull().default("{}"),
 		/** Address book only: when the user's manual contacts were copied in as cards. */
 		seededAt: timestamp("seeded_at"),
@@ -1772,7 +1772,7 @@ export const appSettings = sqliteTable("app_settings", {
 	resendApiKey: text("resend_api_key"),
 	/** JSON: AWS access key, secret and region (see packages/plugin-email-ses/src/config.ts). */
 	awsConfig: text("aws_config"),
-	/** JSON: the shared SES inbound resources Mailorb created (bucket, topic, rule set, webhook token). */
+	/** JSON: the shared SES inbound resources Mailstorm created (bucket, topic, rule set, webhook token). */
 	sesReceiving: text("ses_receiving"),
 	resendWebhookId: text("resend_webhook_id"),
 	resendWebhookSecret: text("resend_webhook_secret"),

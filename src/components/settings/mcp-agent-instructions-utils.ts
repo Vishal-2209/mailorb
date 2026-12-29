@@ -1,7 +1,7 @@
 import type { McpAgentInstructionsProps } from "./mcp-agent-instructions-types";
 
 export function buildMcpAgentPrompt(origin: string, { mode, apiKey }: McpAgentInstructionsProps): string {
-	const serverUrl = `${origin || "https://your-mailstorm-domain"}/mcp`;
+	const serverUrl = `${origin || "https://your-mailorb-domain"}/mcp`;
 	const instructions = mode === "mail"
 		? "Use get_calendars for calendar access and list_mailboxes for mail access when available. Use only the tools and mailbox IDs returned by this server. Calendar changes save immediately. Sending mail requires a review request and confirmation in Mailorb."
 		: "Use only the admin management tools and permissions exposed by this key. This key cannot read or send mail.";

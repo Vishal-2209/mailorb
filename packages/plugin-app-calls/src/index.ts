@@ -1,8 +1,10 @@
 import { definePlugin } from "@mailorb/plugin-sdk";
+import { routes } from "./routes";
 
 /**
  * The Calls app: meeting rooms and the `meetings` service other apps ask for a link. A
- * room is only made once an admin has chosen a video provider. Rooms are stored in core's `meeting_links` table.
+ * room is only made once an admin has chosen a video provider. Rooms are stored in core's `meeting_links` table,
+ * while guest device entries & guest rooms use plugin storage.
  */
 export default definePlugin({
 	id: "app-calls",
@@ -10,7 +12,8 @@ export default definePlugin({
 	mailstorm: ">=0.5.0",
 	name: "Calls",
 	description: "Voice and video calls.",
-	capabilities: [],
+	capabilities: ["storage"],
+	routes,
 	registers: {
 		"setup.checks": [
 			{

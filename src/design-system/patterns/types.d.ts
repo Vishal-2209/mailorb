@@ -45,6 +45,16 @@ export type FieldProps = {
 	className?: string;
 };
 
+export type SwitchRowProps = {
+	id: string;
+	label: ReactNode;
+	info?: string;
+	checked: boolean;
+	onCheckedChange: (checked: boolean) => void;
+	disabled?: boolean;
+	className?: string;
+};
+
 export type AlertProps = HTMLAttributes<HTMLDivElement> & {
 	tone: "danger" | "warning" | "success";
 	shape?: "inline" | "banner";
@@ -67,16 +77,25 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "ari
 	"aria-label": string;
 };
 
+export type DropdownMenuItemLayout = "default" | "check";
+export type DropdownMenuHighlight = "accent" | "neutral";
+
 export type DropdownMenuContentProps = ComponentPropsWithoutRef<typeof Menu.Content> & {
 	variant?: "default" | "raised";
+	density?: "compact";
+	itemLayout?: DropdownMenuItemLayout;
+	highlight?: DropdownMenuHighlight;
 };
 
 export type DropdownMenuItemProps = ComponentPropsWithoutRef<typeof Menu.Item> & {
 	destructive?: boolean;
 	icon?: ReactNode;
+	inset?: boolean;
 };
 
-export type DropdownMenuCheckboxItemProps = ComponentPropsWithoutRef<typeof Menu.CheckboxItem>;
+export type DropdownMenuCheckboxItemProps = ComponentPropsWithoutRef<typeof Menu.CheckboxItem> & {
+	icon?: ReactNode;
+};
 
 export type DropdownMenuLabelProps = ComponentPropsWithoutRef<typeof Menu.Label>;
 
@@ -88,6 +107,9 @@ export type DropdownMenuSubTriggerProps = ComponentPropsWithoutRef<typeof Menu.S
 
 export type DropdownMenuSubContentProps = ComponentPropsWithoutRef<typeof Menu.SubContent> & {
 	variant?: "default" | "raised";
+	density?: "compact";
+	itemLayout?: DropdownMenuItemLayout;
+	highlight?: DropdownMenuHighlight;
 };
 
 export type ToolbarProps = HTMLAttributes<HTMLDivElement> & {
@@ -127,6 +149,16 @@ export type ToolbarOverflowProps = {
 	children?: ReactNode;
 	disabled?: boolean;
 	className?: string;
+};
+
+export type ToolbarGroupsProps = {
+	/** In priority order. A group moves into the menu as a unit. */
+	groups: { id: string; controls: ReactNode; menuItems: ReactNode }[];
+	moreLabel: string;
+	moreButtonClassName?: string;
+	menuItemLayout?: DropdownMenuItemLayout;
+	menuHighlight?: DropdownMenuHighlight;
+	children?: ReactNode;
 };
 
 export type TableProps = ComponentPropsWithoutRef<"table"> & {

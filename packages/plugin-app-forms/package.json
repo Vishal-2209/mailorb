@@ -1,0 +1,49 @@
+{
+	"name": "@mailorb/plugin-app-forms",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./pages": "./src/pages.tsx",
+		"./routes": "./src/routes.ts"
+	},
+	"mailstorm": {
+		"id": "app-forms",
+		"name": "Formorb",
+		"kind": "app",
+		"description": "Create surveys, intake forms, and polls with public links and instant CSV export.",
+		"author": "Mailorb",
+		"repository": "Vishal-2209/mailorb",
+		"mailstorm": ">=0.5.0",
+		"sdk": "^1.0.0",
+		"isolated": true,
+		"tables": [
+			"forms_definitions",
+			"forms_responses"
+		],
+		"app": {
+			"href": "/forms",
+			"menu": true,
+			"order": 67,
+			"routes": [
+				"forms"
+			],
+			"pages": [
+				"/forms",
+				"/f"
+			],
+			"icon": "icon.webp"
+		}
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"peerDependencies": {
+		"next": "*",
+		"react": "*",
+		"react-dom": "*",
+		"zod": "*"
+	},
+	"license": "AGPL-3.0-only"
+}

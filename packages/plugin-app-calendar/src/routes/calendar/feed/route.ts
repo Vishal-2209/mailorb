@@ -37,7 +37,7 @@ async function getHandler(request: Request) {
 			}
 		}
 	}
-	const body = buildCalendarFeed(visible, { name: "Mailorb" }, overrides);
+	const body = buildCalendarFeed(visible, { name: "Mailstorm" }, overrides);
 	return new Response(body, { headers: { "Content-Type": "text/calendar; charset=utf-8", "Content-Disposition": 'inline; filename="mailstorm.ics"', "Cache-Control": "private, max-age=300", "X-Robots-Tag": "noindex" } });
 }
 

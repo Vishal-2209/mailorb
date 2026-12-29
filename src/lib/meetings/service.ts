@@ -5,6 +5,7 @@ import { meetingLinks } from "@/db/schema";
 import { isAppAvailable } from "@/lib/apps/availability";
 import { newId } from "@/lib/ids";
 import { findPlugin } from "@/lib/plugins/host";
+import { createPluginStorage } from "@/lib/plugins/storage";
 import { videoProviders } from "@/plugins/generated-video";
 import { createPluginSettings } from "@/lib/plugins/settings";
 import { getChosenVideoProvider } from "./settings";
@@ -132,4 +133,106 @@ export async function expireInstantRooms(env: CloudflareEnv, userId: string, now
 /** Marks that an event's invitations wait for its room (or no longer do). */
 export async function holdMeetingInvites(env: CloudflareEnv, userId: string, requestId: string, held: boolean): Promise<void> {
 	await getDb(env).update(meetingLinks).set({ invitesHeld: held, updatedAt: new Date() }).where(and(eq(meetingLinks.userId, userId), eq(meetingLinks.requestId, requestId)));
+}
+
+const GUEST_MEETINGS_COLLECTION = "guest-meetings";
+
+export type GuestMeetingRecord = {
+	id: string;
+	guestId: string;
+	provider: string;
+	providerRoomId: string | null;
+	joinUrl: string;
+	startsAt: number;
+	endsAt: number;
+	instant: boolean;
+	video: boolean;
+	status: "ready" | "cancelled";
+	createdAt: number;
+};
+
+async function resolveProviderForGuest(env: CloudflareEnv): Promise<VideoProvider | null> {
+	const chosen = chosenProvider(videoProviders, await getChosenVideoProvider(env));
+	return chosen ?? videoProviders.find((candidate) => candidate.provider === "webrtc") ?? videoProviders[0] ?? null;
+}
+
+/** Creates an instant meeting room for an unauthenticated Callorb guest using plugin storage. */
+export async function ensureGuestMeetingLink(env: CloudflareEnv, guestId: string, input: { title: string; video?: boolean }): Promise<MeetingLink> {
+	if (!(await isAppAvailable(env, "app-calls"))) throw new MeetingError("Calls are not available", "unavailable");
+	const provider = await resolveProviderForGuest(env);
+	if (!provider) throw new MeetingError("No video provider is available.", "no_provider");
+
+	const now = Date.now();
+	const meetingId = newId("gmtg");
+	const requestId = newId("instant");
+	const startsAt = new Date(now);
+	const endsAt = new Date(now + 60 * 60 * 1000);
+	const video = input.video !== false;
+
+	try {
+		await provider.validate?.(hostFor(env, provider));
+		const room = await provider.ensureRoom(hostFor(env, provider), {
+			requestId,
+			title: input.title,
+			startsAt,
+			endsAt,
+			video,
+		});
+		const record: GuestMeetingRecord = {
+			id: meetingId,
+			guestId,
+			provider: provider.provider,
+			providerRoomId: room.providerRoomId,
+			joinUrl: room.joinUrl,
+			startsAt: startsAt.getTime(),
+			endsAt: endsAt.getTime(),
+			instant: true,
+			video,
+			status: "ready",
+			createdAt: now,
+		};
+		await createPluginStorage(env, "app-calls").put(GUEST_MEETINGS_COLLECTION, meetingId, record, { key: guestId, sort: now });
+		return { meetingId, eventId: `instant:${requestId}`, joinUrl: room.joinUrl, provider: provider.provider };
+	} catch (error) {
+		const message = error instanceof Error ? error.message : "The video provider failed";
+		throw new MeetingError(message, "provider_failed");
+	}
+}
+
+/** Lists active instant rooms created by a Callorb guest, expiring rooms older than INSTANT_ROOM_DAYS. */
+export async function listGuestMeetings(env: CloudflareEnv, guestId: string): Promise<Array<{ id: string; joinUrl: string; startsAt: number; endsAt: number; instant: boolean; video: boolean }>> {
+	const storage = createPluginStorage(env, "app-calls");
+	const rows = await storage.list<GuestMeetingRecord>(GUEST_MEETINGS_COLLECTION, { key: guestId, limit: 50 });
+	const cutoff = Date.now() - INSTANT_ROOM_DAYS * 24 * 60 * 60 * 1000;
+	const active: Array<{ id: string; joinUrl: string; startsAt: number; endsAt: number; instant: boolean; video: boolean }> = [];
+	for (const row of rows) {
+		const rec = row.data;
+		if (rec.status === "cancelled" || !rec.joinUrl) continue;
+		if (rec.createdAt < cutoff) {
+			await storage.put(GUEST_MEETINGS_COLLECTION, rec.id, { ...rec, status: "cancelled" }, { key: guestId, sort: rec.createdAt }).catch(() => undefined);
+			await closeRoom(env, rec);
+			continue;
+		}
+		active.push({
+			id: rec.id,
+			joinUrl: rec.joinUrl,
+			startsAt: rec.startsAt,
+			endsAt: rec.endsAt,
+			instant: rec.instant,
+			video: rec.video,
+		});
+	}
+	return active;
+}
+
+/** Cancels a room created by a Callorb guest. */
+export async function deleteGuestMeeting(env: CloudflareEnv, guestId: string, meetingId: string): Promise<boolean> {
+	const storage = createPluginStorage(env, "app-calls");
+	const row = await storage.get<GuestMeetingRecord>(GUEST_MEETINGS_COLLECTION, meetingId);
+	if (!row || row.data.guestId !== guestId) return false;
+	if (row.data.status !== "cancelled") {
+		await storage.put(GUEST_MEETINGS_COLLECTION, meetingId, { ...row.data, status: "cancelled" }, { key: guestId, sort: row.data.createdAt });
+		await closeRoom(env, row.data);
+	}
+	return true;
 }

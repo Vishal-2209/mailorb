@@ -98,7 +98,8 @@ export async function applyPluginMigrations(db: D1Database, dialect: DatabaseDia
 	for (const step of pending) {
 		const record = db.prepare("INSERT INTO plugin_migrations (plugin_id, name) VALUES (?, ?)").bind(step.pluginId, step.name);
 		const mode = await baselineMode(db, step);
-		const statements = mode === "record" ? [] : step.statements.map((statement) => db.prepare(statement));
+		const executable = step.statements.filter((statement) => statement.replace(/--[^\n]*/g, "").trim().length > 0);
+		const statements = mode === "record" ? [] : executable.map((statement) => db.prepare(statement));
 		try {
 			if (mode === "repair") {
 				// Some tables are there and some are not (an interrupted clean-up): create what is missing.

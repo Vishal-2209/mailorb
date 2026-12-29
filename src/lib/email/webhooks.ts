@@ -222,7 +222,7 @@ export async function sendTestDelivery(
 			messageId: "test",
 			from: "postmaster@example.com",
 			to: "inbox@example.com",
-			subject: "Mailorb test delivery",
+			subject: "Mailstorm test delivery",
 		},
 	});
 	const delivery = await createDelivery(db, hook.id, "message.inbound", body);

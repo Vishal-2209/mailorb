@@ -63,7 +63,7 @@ export async function POST(request: Request) {
 					env,
 					request,
 					allowPasskeys,
-					allowPasskeys ? { discoverable: false } : { discoverable: true },
+					allowPasskeys ? { discoverable: false, ignoreTransports: true } : { discoverable: true },
 				);
 				const binding = createCeremonyBinding();
 				const { ceremonyToken } = await createWebAuthnChallenge(env, {
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
 					...(tenant ? { workspace: { id: tenant.id, slug: tenant.slug, name: tenant.name } } : {}),
 				});
 				response.headers.set("Cache-Control", "no-store");
-				setCeremonyCookie(response.headers, binding, readCeremonyBindings(request));
+				// Set NextResponse cookies before appending raw Set-Cookie headers so ep_webauthn is not overwritten.
 				if (tenant) {
 					const signedTenant = await signTenantCookie(tenant.id, getMasterSecret(baseEnv));
 					response.cookies.set(TENANT_COOKIE, signedTenant, {
@@ -88,6 +88,7 @@ export async function POST(request: Request) {
 						maxAge: 60 * 10,
 					});
 				}
+				setCeremonyCookie(response.headers, binding, readCeremonyBindings(request));
 				return response;
 			}
 

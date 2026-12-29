@@ -16,7 +16,9 @@
 		"requires": {},
 		"uses": {},
 		"mailstorm": ">=0.5.0",
-		"capabilities": [],
+		"capabilities": [
+			"storage"
+		],
 		"tables": [
 			"meeting_links"
 		],

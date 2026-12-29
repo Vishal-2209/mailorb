@@ -28,9 +28,9 @@ async function hasWorkspaceOrSessionCookie(): Promise<boolean> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const branding = (await hasWorkspaceOrSessionCookie()) ? await getHomeBranding() : DEFAULT_BRANDING;
-  const title = `${branding.appName} — Free Custom Domain Email & Orb Suite Workspace`;
+  const title = `${branding.appName}: Open-Source Self-Hosted Google Workspace Alternative`;
   const description =
-    "Free custom domain email & complete Orb Suite workspace: run Mailorb email, Calorb calendar, Bookorb booking, Driveorb files, Contactorb, and Callorb on your own domain and database.";
+    "Open-source, self-hosted alternative to Google Workspace: run Mailorb email, Docorb (.docx), Sheetorb (.xlsx), Slideorb (.pptx), Formorb, Calorb calendar, Bookorb booking, Driveorb files, Contactorb, and Callorb on your own domain and database.";
   return {
     title,
     description,
@@ -306,7 +306,7 @@ export default async function HomePage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
-              name: `${branding.appName} — Orb Suite`,
+              name: `${branding.appName}: Orb Suite`,
               alternateName: ["Mailorb", "Orb Suite", "Orb Mail"],
               applicationCategory: "BusinessApplication",
               operatingSystem: "Web, Android",

@@ -59,22 +59,28 @@ export default function LauncherPage() {
 	return (
 		<div className="relative h-full">
 			<div className={`overflow-y-auto transition duration-300 motion-reduce:transition-none h-full ${chat ? "pointer-events-none -translate-y-12 opacity-0" : ""}`} inert={chat}>
-				<div className="mx-auto max-w-2xl px-4 py-8">
+				<div className="mx-auto max-w-lg px-4 py-6 sm:py-10">
 					<h1 className="sr-only">{t("launcher.title")}</h1>
-					{/* Keyed, so the grid animates in again once the apps replace the placeholders. */}
-				<ul key={apps ? "apps" : "loading"} className="launcher-grid grid grid-cols-3 gap-4 sm:grid-cols-3 md:grid-cols-4">
-						{apps?.filter((app) => app.menu).map((app) => (
-							<li key={app.id}>
-								<Link href={app.href} className="group flex flex-col items-center gap-1 rounded-2xl p-2 text-center text-sm font-medium text-fg-body focus-visible:outline-2 focus-visible:outline-focus">
-									<span className="relative transition-transform duration-200 group-hover:scale-125 group-focus-visible:scale-125 motion-reduce:transition-none">
-										<AppIcon src={app.icon} />
-										{badges[app.id] > 0 && <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-danger px-1.5 text-center text-xs font-semibold leading-5 text-white">{badges[app.id] > 99 ? "99+" : badges[app.id]}</span>}
-									</span>
-									{t(app.labelKey as Parameters<typeof t>[0])}
-								</Link>
-							</li>
-						))}
-					</ul>
+					{/* Compact Google-style Workspace launcher grid */}
+					<div className="rounded-3xl border border-line-subtle bg-surface-subtle/80 p-3.5 sm:p-5">
+						<div className="mb-3 flex items-center justify-between px-1.5">
+							<span className="text-xs font-semibold tracking-wide text-fg-muted">Orb Suite</span>
+							<span className="text-[11px] text-fg-subtle">{apps ? `${apps.filter((a) => a.menu).length} apps` : ""}</span>
+						</div>
+						<ul key={apps ? "apps" : "loading"} className="launcher-grid grid grid-cols-3 gap-x-2 gap-y-3 sm:grid-cols-4 sm:gap-x-3 sm:gap-y-4">
+							{apps?.filter((app) => app.menu).map((app) => (
+								<li key={app.id} className="min-w-0">
+									<Link href={app.href} className="group flex min-w-0 flex-col items-center gap-1.5 rounded-2xl px-1.5 py-2.5 text-center text-xs font-medium text-fg-body transition hover:bg-surface active:scale-95 focus-visible:outline-2 focus-visible:outline-focus">
+										<span className="relative transition-transform duration-200 group-hover:scale-110 group-focus-visible:scale-110 motion-reduce:transition-none">
+											<AppIcon src={app.icon} className="size-10 md:size-10" />
+											{badges[app.id] > 0 && <span className="absolute -right-1.5 -top-1 min-w-4 rounded-full bg-danger px-1 text-center text-[10px] font-semibold leading-4 text-white">{badges[app.id] > 99 ? "99+" : badges[app.id]}</span>}
+										</span>
+										<span className="w-full truncate">{t(app.labelKey as Parameters<typeof t>[0])}</span>
+									</Link>
+								</li>
+							))}
+						</ul>
+					</div>
 				</div>
 				{assistant && <div className="h-1/2" />}
 			</div>

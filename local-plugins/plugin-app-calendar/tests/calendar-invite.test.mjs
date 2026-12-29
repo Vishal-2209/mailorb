@@ -26,7 +26,7 @@ const event = (...lines) => ics("BEGIN:VCALENDAR", "VERSION:2.0", "METHOD:REQUES
 
 const mailstorm = ics("BEGIN:VCALENDAR", "VERSION:2.0", "METHOD:REQUEST", "BEGIN:VEVENT", "UID:evt_abc@mailstorm", "DTSTART:20261104T170000Z", "DTEND:20261104T180000Z", "SUMMARY:Planning meeting\\, Q4", "DESCRIPTION:Line one\\nLine two", "LOCATION:", "END:VEVENT", "END:VCALENDAR");
 
-test("parses a Mailorb invite", () => {
+test("parses a Mailstorm invite", () => {
 	const invite = parseInvite(mailstorm);
 	assert.equal(invite.uid, "evt_abc@mailstorm");
 	assert.equal(invite.method, "REQUEST");
@@ -255,7 +255,7 @@ test("reply carries the attendee status, sequence and occurrence, folded with a 
 	assert.equal(parseInvite(occurrenceReply).title, "Long title ".repeat(12).trim());
 });
 
-test("a reply built by Mailorb parses back to the answering guest and status", () => {
+test("a reply built by Mailstorm parses back to the answering guest and status", () => {
 	const reply = buildReplyIcs(parseInvite(mailstorm), "guest@example.com", "accepted");
 	const parsed = parseInvite(reply);
 	assert.equal(parsed.method, "REPLY");

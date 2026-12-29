@@ -3,6 +3,8 @@ import {
 	AUTH_SESSION_CHANGED_EVENT,
 	getClientSessionToken,
 } from "@/lib/auth/client";
+import { dispatchPluginRealtimeEvent, setPluginRealtimeConnected } from "@/plugins/sdk/realtime-client";
+import type { PluginRealtimeEvent } from "@/plugins/sdk/realtime-types";
 import type {
 	MessageRealtimeState,
 	NewMessageEvent,
@@ -61,6 +63,7 @@ export function useMessagePolling(): MessageRealtimeState {
 
 		function setConnected(value: boolean) {
 			connected = value;
+			setPluginRealtimeConnected(value);
 			if (value) {
 				if (fallbackTimer) window.clearInterval(fallbackTimer);
 				fallbackTimer = null;
@@ -72,7 +75,12 @@ export function useMessagePolling(): MessageRealtimeState {
 
 		function handleNotification(payload: string, fromSocket: boolean) {
 			try {
-				const parsed = JSON.parse(payload) as { type?: string; revision?: string; changed?: boolean; draftId?: string; mailboxId?: string };
+				const parsed = JSON.parse(payload) as { type?: string; revision?: string; changed?: boolean; draftId?: string; mailboxId?: string; pluginId?: string; event?: PluginRealtimeEvent };
+				if (parsed.type === "plugin" && typeof parsed.pluginId === "string" && parsed.event) {
+					dispatchPluginRealtimeEvent(parsed.pluginId, parsed.event);
+					if (fromSocket) channel?.postMessage({ type: "notification", payload } satisfies RealtimeChannelMessage);
+					return;
+				}
 				if (parsed.type === "revision" && typeof parsed.revision === "string") {
 					revision = parsed.revision;
 					if (parsed.changed) {

@@ -1,0 +1,50 @@
+{
+	"name": "@mailorb/plugin-app-docs",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./pages": "./src/pages.tsx",
+		"./routes": "./src/routes.ts"
+	},
+	"mailstorm": {
+		"id": "app-docs",
+		"name": "Docorb",
+		"kind": "app",
+		"description": "Write, format, organize, and export rich documents across your workspace.",
+		"author": "Mailorb",
+		"repository": "Vishal-2209/mailorb",
+		"mailstorm": ">=0.5.0",
+		"sdk": "^1.0.0",
+		"isolated": true,
+		"tables": [
+			"docs_documents",
+			"docs_versions",
+			"docs_comments"
+		],
+		"app": {
+			"href": "/docs",
+			"menu": true,
+			"order": 66,
+			"routes": [
+				"docs"
+			],
+			"pages": [
+				"/docs",
+				"/doc"
+			],
+			"icon": "icon.webp"
+		}
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"peerDependencies": {
+		"next": "*",
+		"react": "*",
+		"react-dom": "*",
+		"zod": "*"
+	},
+	"license": "AGPL-3.0-only"
+}

@@ -1,5 +1,5 @@
 /*
- * The contract between Mailorb and a mail provider connector. Core keeps the URLs, permission checks, DNS,
+ * The contract between Mailstorm and a mail provider connector. Core keeps the URLs, permission checks, DNS,
  * suppression rules and intake; a connector holds everything that talks to its provider.
  */
 import type { PluginStorage } from "./types";
@@ -13,7 +13,7 @@ import type { SystemMailInput } from "../../lib/email/system-mail-types";
 
 /**
  * A provider's id: the name saved on a domain (`sending_provider`, `receiving_provider`). The five that ship with
- * Mailorb are `cloudflare`, `resend`, `ses`, `smtp` and `imap`; a connector plugin in the build adds its own.
+ * Mailstorm are `cloudflare`, `resend`, `ses`, `smtp` and `imap`; a connector plugin in the build adds its own.
  * Lower-case letters, digits and hyphens, starting with a letter. It never changes once a domain uses it.
  */
 export type ConnectorProvider = string;
@@ -175,7 +175,7 @@ export type MailConnector<Config = unknown> = {
 	 */
 	poll?: (host: MailHost) => Promise<void>;
 	/**
-	 * Files a copy of a message Mailorb sent on the provider. Called after any provider sends from a domain that
+	 * Files a copy of a message Mailstorm sent on the provider. Called after any provider sends from a domain that
 	 * receives through this one. `messageId` is the one replies will carry.
 	 */
 	saveSent?: (host: MailHost, message: OutboundProviderMessage, messageId: string) => Promise<void>;

@@ -1,4 +1,4 @@
-/** SDK entry for AWS: the signed client Mailorb also uses for object storage. Server only. */
+/** SDK entry for AWS: the signed client Mailstorm also uses for object storage. Server only. */
 export { AwsError, awsJson, awsQuery, awsRequest } from "../../lib/aws/client";
 export { presignS3Url, sha256Hex, signAwsRequest } from "../../lib/aws/sigv4";
 export { xmlBlocks, xmlTag, xmlTags } from "../../lib/aws/xml";

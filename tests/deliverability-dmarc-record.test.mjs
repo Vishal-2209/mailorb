@@ -32,7 +32,7 @@ test("appends to an existing rua without touching the existing destinations", ()
 test("is idempotent, including a different case and a size suffix", () => {
 	const once = withRuaUri("v=DMARC1; p=none", ADDRESS);
 	assert.equal(withRuaUri(once, ADDRESS), once);
-	assert.equal(withRuaUri(`v=DMARC1; p=none; RUA=MAILTO:Mailorb-Reports@Example.com!5m`, ADDRESS), `v=DMARC1; p=none; RUA=MAILTO:Mailorb-Reports@Example.com!5m`);
+	assert.equal(withRuaUri(`v=DMARC1; p=none; RUA=MAILTO:Mailstorm-Reports@Example.com!5m`, ADDRESS), `v=DMARC1; p=none; RUA=MAILTO:Mailstorm-Reports@Example.com!5m`);
 });
 
 test("preserves unknown tags and the order of tags", () => {

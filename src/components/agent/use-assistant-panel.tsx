@@ -23,7 +23,7 @@ export function AssistantButton({ open, onToggle }: { open: boolean; onToggle: (
 }
 
 /** Header button and side panel of the AI assistant, for layouts to place. */
-export function useAssistantPanel(panelClassName?: string) {
+export function useAssistantPanel(panelClassName?: string, _context?: { label: string; text: string }) {
 	const { assistantOpen, setAssistantOpen, assistantFullSize, setAssistantFullSize } = useDashboardState();
 	const enabled = useAssistantAvailability();
 	const visible = enabled === true && assistantOpen;
@@ -44,5 +44,16 @@ export function useAssistantPanel(panelClassName?: string) {
 		</aside>
 	);
 
-	return { button, panel, visible, covering };
+	return {
+		button,
+		panel,
+		visible,
+		covering,
+		enabled: enabled === true,
+		exitFullSize: () => setAssistantFullSize(false),
+		openWithPrompt: (_prompt?: string) => {
+			setAssistantOpen(true);
+			setAssistantFullSize(false);
+		},
+	};
 }

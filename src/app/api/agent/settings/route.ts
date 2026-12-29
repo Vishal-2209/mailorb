@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getDb } from "@/db";
 import { agentJobs, mailboxAgentSettings, users } from "@/db/schema";
 import { getEnv } from "@/lib/cloudflare";
+import { authorizeAgentRequest } from "@/lib/agent/request-auth";
 import { getCurrentUser } from "@/lib/auth/cookies";
 import { getMailboxAccessLevel, listMailboxSenders } from "@/lib/mailboxes/access";
 import { getAgentProviderPublicConfig } from "@/lib/agent/provider";
@@ -13,9 +14,10 @@ const schema = z.object({ mailboxId: z.string().min(1), enabled: z.boolean(), mo
 
 export async function GET(request: Request) {
 	const env = getEnv();
-	const user = await getCurrentUser(env, request);
-	if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
 	const mailboxId = new URL(request.url).searchParams.get("mailboxId");
+	const auth = await authorizeAgentRequest(env, request, "agent-settings", { mailboxId });
+	if ("error" in auth) return auth.error;
+	const { user } = auth;
 	if (!mailboxId) return Response.json({ error: "Mailbox required" }, { status: 400 });
 	const db = getDb(env);
 	const access = await getMailboxAccessLevel(db, user, mailboxId);
@@ -28,7 +30,7 @@ export async function GET(request: Request) {
 	const agentProvider = await getAgentProviderPublicConfig(env);
 	const provider = agentProvider.configured ? { kind: agentProvider.provider === "cloudflare" ? "Cloudflare Workers AI" : agentProvider.preset === "custom" ? "OpenAI-compatible API" : agentProvider.preset, model: agentProvider.model } : null;
 	const modelId = settings?.modelId && agentProvider.models.includes(settings.modelId) ? settings.modelId : agentProvider.models[0] ?? null;
-	return Response.json({ settings: settings ? { ...settings, enabled: true, modelId } : { mailboxId, enabled: true, modelId, autoDraftEnabled: false, reviewerUserId: access.mailbox.userId, instructions: "", dailyLimit: 25 }, models: agentProvider.models, 		canManage: access.canManage, canConfigureProvider: isPrimaryAdmin(user), providerConfigured: agentProvider.configured, provider, autoReplyEnabled: access.mailbox.autoReplyEnabled, reviewers });
+	return Response.json({ settings: settings ? { ...settings, enabled: true, modelId } : { mailboxId, enabled: true, modelId, autoDraftEnabled: false, reviewerUserId: access.mailbox.userId, instructions: "", dailyLimit: 25 }, models: agentProvider.models, canManage: access.canManage, canConfigureProvider: isPrimaryAdmin(user), providerConfigured: agentProvider.configured, provider, autoReplyEnabled: access.mailbox.autoReplyEnabled, reviewers });
 }
 
 export async function PUT(request: Request) {

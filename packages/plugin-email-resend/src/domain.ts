@@ -115,7 +115,7 @@ async function publishRecords(host: MailHost, domain: ConnectorDomain, records: 
 
 /**
  * Registers the domain with Resend if needed, writes its DNS records to the
- * Cloudflare zone (when Mailorb manages it) and asks Resend to verify.
+ * Cloudflare zone (when Mailstorm manages it) and asks Resend to verify.
  */
 export async function setupResendDomain(host: MailHost, domain: ConnectorDomain): Promise<ResendDomainView> {
 	const client = await getResendClient(host, domain);

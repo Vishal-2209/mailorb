@@ -15,7 +15,7 @@ const { buildCalendarFeed, buildVevent, foldIcsLine } = await import(pathToFileU
 const base = { id: "evt_1", title: "Standup, daily", description: "", location: "", repeat: "none", repeatDays: "[]", repeatAnchorDay: null, repeatUntil: null, excludedOccurrences: "[]", timeZone: null, attendees: "[]", startsAt: new Date("2026-11-02T17:00:00Z"), endsAt: new Date("2026-11-02T17:30:00Z") };
 
 test("one-off event is UTC with escaped text", () => {
-	const ics = buildCalendarFeed([base], { name: "Mailorb", now: new Date("2026-11-01T00:00:00Z") });
+	const ics = buildCalendarFeed([base], { name: "Mailstorm", now: new Date("2026-11-01T00:00:00Z") });
 	assert.match(ics, /DTSTART:20261102T170000Z\r\n/);
 	assert.match(ics, /SUMMARY:Standup\\, daily\r\n/);
 	assert.ok(ics.endsWith("END:VCALENDAR\r\n"));
@@ -30,7 +30,7 @@ test("weekday series uses BYDAY, zone and EXDATE", () => {
 
 test("event text cannot start a new property line", () => {
 	const hostile = "Lunch\rATTENDEE:mailto:evil@example.com\nX-ATTACK:1\r\nEND:VEVENT\u0000\u0007";
-	const ics = buildCalendarFeed([{ ...base, title: hostile, description: hostile, location: hostile }], { name: "Mailorb" });
+	const ics = buildCalendarFeed([{ ...base, title: hostile, description: hostile, location: hostile }], { name: "Mailstorm" });
 	const lines = ics.split("\r\n");
 	for (const line of lines) assert.doesNotMatch(line, /[\r\n\u0000-\u0008\u000b\u000c\u000e-\u001f]/);
 	assert.equal(lines.filter((line) => line.startsWith("ATTENDEE")).length, 0);

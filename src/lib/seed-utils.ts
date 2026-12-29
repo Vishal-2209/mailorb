@@ -316,7 +316,7 @@ export const seedMessages: SeedMessageDefinition[] = [
 		mailbox: "support",
 		direction: "inbound",
 		status: "received",
-		fromAddr: `"vishal@va7.dev" <alerts@cobalt-secure.test>`,
+		fromAddr: `"security@cobaltbank.test" <alerts@cobalt-secure.test>`,
 		toAddr: `"Support" <support@${demoDomain}>`,
 		replyTo: `"Cobalt Security" <help@cobalt-help.test>`,
 		subject: "Unusual sign-in attempt",

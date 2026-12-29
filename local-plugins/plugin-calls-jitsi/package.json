@@ -1,0 +1,27 @@
+{
+	"name": "@mailorb/plugin-calls-jitsi",
+	"version": "1.0.2",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./video": "./src/video.ts"
+	},
+	"dependencies": {
+		"@mailorb/plugin-sdk": "*"
+	},
+	"license": "MIT",
+	"mailstorm": {
+		"id": "calls-jitsi",
+		"name": "Jitsi Meet",
+		"description": "Video rooms on Jitsi Meet, the public meet.jit.si or your own server. No account or key needed.",
+		"kind": "provider",
+		"legacy": false,
+		"requires": {
+			"app-calls": "^1.0.0"
+		},
+		"capabilities": [],
+		"repository": "Vishal-2209/mailorb",
+		"mailstorm": ">=0.5.0"
+	}
+}

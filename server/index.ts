@@ -178,7 +178,7 @@ async function main() {
 	});
 
 	server.listen(port, host, () => {
-		console.log(`Mailorb listening on http://${host}:${port} (data in ${runtime.dataDir})`);
+		console.log(`Mailstorm listening on http://${host}:${port} (data in ${runtime.dataDir})`);
 	});
 
 	const smtpPort = Number(process.env.SMTP_INBOUND_PORT ?? 25);
@@ -206,6 +206,6 @@ async function main() {
 }
 
 main().catch((error) => {
-	console.error("Mailorb failed to start", error);
+	console.error("Mailstorm failed to start", error);
 	process.exit(1);
 });

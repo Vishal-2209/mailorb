@@ -1,10 +1,37 @@
 import { NextResponse } from "next/server";
 import { isAppAvailable } from "@/lib/apps/availability";
 import { getEnv } from "@/lib/cloudflare";
+import { migrationDialect } from "@/lib/migrations/service";
 import { resolveAlias } from "@/lib/plugins/alias";
+import { applyPluginMigrations } from "@/lib/plugins/migrations";
 import { catalog } from "@/lib/plugins/sync";
+import { isMultiTenantEnabled } from "@/lib/tenancy/config";
+import { getTenantContext, resolveTenantFromNextRequest, runWithTenant } from "@/lib/tenancy/context";
 import { matchAppRoute } from "./app-match-utils";
 import { appRoutes } from "./generated-app-routes";
+
+const migratedApps = new Set<string>();
+const pendingMigrations = new Map<string, Promise<void>>();
+
+async function ensureAppMigrated(env: CloudflareEnv, appId: string, tenantKey: string): Promise<void> {
+	const key = `${tenantKey}:${appId}`;
+	if (migratedApps.has(key) || !env.DB) return;
+	let task = pendingMigrations.get(key);
+	if (!task) {
+		task = (async () => {
+			try {
+				await applyPluginMigrations(env.DB, migrationDialect(env.DB), { only: appId, includeDisabled: true });
+				migratedApps.add(key);
+			} catch (error) {
+				console.error(`Auto plugin migration failed for ${key}`, error);
+			} finally {
+				pendingMigrations.delete(key);
+			}
+		})();
+		pendingMigrations.set(key, task);
+	}
+	await task;
+}
 
 type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD" | "OPTIONS";
 type Handler = (request: Request, context: { params: Promise<Record<string, string | string[]>> }) => Response | undefined | Promise<Response | undefined>;
@@ -34,8 +61,19 @@ export async function dispatchAppRoute(request: Request, segments: string[]): Pr
 	const missing = () => NextResponse.json({ error: "Not found" }, { status: 404 });
 	const match = matchAppRoute(keysOf, claims, segments);
 	if (!match) return missing();
-	if (!(await isAppAvailable(getEnv(), match.app))) return NextResponse.json({ error: "This app is not available" }, { status: 404 });
-	const handler = (appRoutes[match.app]?.[match.key] as Record<string, Handler | undefined> | undefined)?.[request.method];
-	if (!handler) return NextResponse.json({ error: "Method not allowed" }, { status: 405 });
-	return (await handler(request, { params: Promise.resolve(match.params) })) ?? missing();
+	const baseEnv = getEnv();
+	const tenant =
+		isMultiTenantEnabled(baseEnv) && !getTenantContext()
+			? await resolveTenantFromNextRequest(baseEnv).catch(() => null)
+			: getTenantContext();
+
+	return runWithTenant(tenant, async () => {
+		const env = getEnv();
+		if (!(await isAppAvailable(env, match.app))) return NextResponse.json({ error: "This app is not available" }, { status: 404 });
+		const tenantKey = tenant ? `${tenant.id}:${tenant.updatedAt}` : "single";
+		await ensureAppMigrated(env, match.app, tenantKey);
+		const handler = (appRoutes[match.app]?.[match.key] as Record<string, Handler | undefined> | undefined)?.[request.method];
+		if (!handler) return NextResponse.json({ error: "Method not allowed" }, { status: 405 });
+		return (await handler(request, { params: Promise.resolve(match.params) })) ?? missing();
+	});
 }

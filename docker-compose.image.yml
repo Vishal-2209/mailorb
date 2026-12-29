@@ -5,7 +5,7 @@
 # To build from source instead, use docker-compose.yml.
 services:
   mailstorm:
-    image: ghcr.io/Vishal-2209/mailorb:latest
+    image: ghcr.io/coworkinc/mailstorm:latest
     restart: unless-stopped
     ports:
       - "3000:3000"   # web app and JMAP

@@ -66,12 +66,15 @@ export async function createAuthenticationOptions(
 	env: CloudflareEnv,
 	request: Request,
 	passkeys: StoredPasskey[] | null,
-	options: { discoverable?: boolean } = {},
+	options: { discoverable?: boolean; ignoreTransports?: boolean } = {},
 ) {
 	const config = await getWebAuthnConfig(env, request);
 	const generated = await generateAuthenticationOptions({
 		rpID: config.rpID,
-		allowCredentials: options.discoverable ? undefined : passkeys?.map((passkey) => ({ id: passkey.credentialId, transports: transportsOf(passkey) })) ?? [],
+		allowCredentials: options.discoverable ? undefined : passkeys?.map((passkey) => ({
+			id: passkey.credentialId,
+			...(options.ignoreTransports ? {} : { transports: transportsOf(passkey) }),
+		})) ?? [],
 		userVerification: "required",
 	});
 	return { options: generated, config };

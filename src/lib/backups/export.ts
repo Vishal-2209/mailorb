@@ -504,8 +504,8 @@ async function applyDatabaseBackup(db: D1Database, content: ArrayBuffer, options
 
 export function parseDatabaseBackup(content: ArrayBuffer): DatabaseBackupDocument {
 	let value: unknown;
-	try { value = JSON.parse(new TextDecoder().decode(content)); } catch { throw new Error("The selected file is not a valid Mailorb backup"); }
-	if (!isDatabaseBackupDocument(value)) throw new Error("The selected file is not a valid Mailorb backup");
+	try { value = JSON.parse(new TextDecoder().decode(content)); } catch { throw new Error("The selected file is not a valid Mailstorm backup"); }
+	if (!isDatabaseBackupDocument(value)) throw new Error("The selected file is not a valid Mailstorm backup");
 	return value;
 }
 

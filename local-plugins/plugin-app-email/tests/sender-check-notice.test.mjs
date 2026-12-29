@@ -46,7 +46,7 @@ await build({
 });
 
 const { render } = await import(pathToFileURL(join(outDir, "entry.mjs")).href);
-const message = { id: "test", direction: "inbound", fromAddr: '"vishal@va7.dev" <alerts@other.test>', replyTo: "help@third.test" };
+const message = { id: "test", direction: "inbound", fromAddr: '"security@bank.test" <alerts@other.test>', replyTo: "help@third.test" };
 
 test("sender notice is one compact disclosure without duplicated warning reasons", () => {
 	const html = render(message);

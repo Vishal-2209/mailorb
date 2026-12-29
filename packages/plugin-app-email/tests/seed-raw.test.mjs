@@ -93,7 +93,7 @@ test("a trusted seed message produces readable message headers and authenticatio
 
 test("a failing seed message reflects the failure in the details panel", () => {
 	const authentication = seed.readSesAuthentication(rawBytes(message({
-		fromAddr: `"vishal@va7.dev" <alerts@cobalt-secure.test>`,
+		fromAddr: `"security@cobaltbank.test" <alerts@cobalt-secure.test>`,
 		raw: {
 			trusted: true,
 			spf: "fail",
@@ -150,7 +150,7 @@ test("the seeded sender-details demo set has the intended shape", () => {
 
 	const impersonation = byProviderId.get("<seed-cobalt-signin@example.test>");
 	assert.ok(impersonation);
-	assert.match(impersonation.fromAddr, /^"vishal@va7.dev\.test"/);
+	assert.match(impersonation.fromAddr, /^"security@cobaltbank\.test"/);
 	const impersonationAuth = asApiAuthentication(seed.readSesAuthentication(rawBytes(impersonation), "alerts@cobalt-secure.test"));
 	assert.equal(impersonationAuth?.dmarc?.status, "FAIL");
 	assert.deepEqual(

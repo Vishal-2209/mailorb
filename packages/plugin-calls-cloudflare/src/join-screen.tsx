@@ -45,9 +45,17 @@ export default function JoinScreen() {
 		const meetingId = meetingIdFromAddress();
 		void (async () => {
 			try {
-				const response = await fetch("/api/auth/me", { cache: "no-store" });
-				if (!response.ok) return;
-				const body = (await response.json()) as { user?: { name?: string | null; email?: string | null } };
+				const [meRes, entryRes] = await Promise.all([
+					fetch("/api/auth/me", { cache: "no-store" }),
+					fetch("/api/plugins/app-calls/entry", { cache: "no-store" }).catch(() => null),
+				]);
+				if (entryRes?.ok) {
+					const entryBody = (await entryRes.json().catch(() => null)) as { entered?: boolean; entry?: { name?: string } | null } | null;
+					const savedName = entryBody?.entry?.name?.trim();
+					if (savedName) setName((typed) => typed || savedName.slice(0, 60));
+				}
+				if (!meRes.ok) return;
+				const body = (await meRes.json()) as { user?: { name?: string | null; email?: string | null } };
 				const account = body.user?.name?.trim() || body.user?.email?.split("@")[0] || "";
 				setSignedIn(true);
 				if (account) setName((typed) => typed || account.slice(0, 60));
@@ -114,7 +122,13 @@ export default function JoinScreen() {
 
 	async function join() {
 		setPhase("joining");
-		call.setName(name.trim() || "Guest");
+		const displayName = name.trim() || "Guest";
+		call.setName(displayName);
+		void fetch("/api/plugins/app-calls/entry", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ name: displayName, platform: navigator.platform || "web", language: navigator.language }),
+		}).catch(() => undefined);
 		await call.join();
 		setPhase(client?.self.roomJoined ? "call" : "prejoin");
 	}

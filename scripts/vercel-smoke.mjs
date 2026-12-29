@@ -75,7 +75,7 @@ async function relay(subject, padding) {
 		const timestamp = String(Math.floor(Date.now() / 1000));
 		const ticket = await (await fetch(`${base}/api/inbound/upload`, {
 			method: "POST",
-			headers: { "Content-Type": "application/json", "X-Mailorb-Timestamp": timestamp, "X-Mailorb-Signature": sign(`upload\n${timestamp}\n${raw.length}`) },
+			headers: { "Content-Type": "application/json", "X-Mailstorm-Timestamp": timestamp, "X-Mailstorm-Signature": sign(`upload\n${timestamp}\n${raw.length}`) },
 			body: JSON.stringify({ size: raw.length }),
 		})).json();
 		if (!ticket.url) throw new Error(`no upload ticket: ${ticket.error}`);
@@ -88,12 +88,12 @@ async function relay(subject, padding) {
 		method: "POST",
 		headers: {
 			"Content-Type": "message/rfc822",
-			"X-Mailorb-From": from,
-			"X-Mailorb-To": SMOKE_TO,
-			"X-Mailorb-Headers": "{}",
-			"X-Mailorb-Timestamp": timestamp,
-			"X-Mailorb-Signature": sign(`v2\n${timestamp}\n${from}\n${SMOKE_TO}\n{}\n`, raw),
-			...(uploadKey ? { "X-Mailorb-Upload": uploadKey } : {}),
+			"X-Mailstorm-From": from,
+			"X-Mailstorm-To": SMOKE_TO,
+			"X-Mailstorm-Headers": "{}",
+			"X-Mailstorm-Timestamp": timestamp,
+			"X-Mailstorm-Signature": sign(`v2\n${timestamp}\n${from}\n${SMOKE_TO}\n{}\n`, raw),
+			...(uploadKey ? { "X-Mailstorm-Upload": uploadKey } : {}),
 		},
 		body: uploadKey ? undefined : raw,
 	});

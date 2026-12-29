@@ -29,7 +29,7 @@ export type MessageAttachment = {
 
 export type MessageBodyDisplay = ReplyContentParts & {
 	htmlBody: string | null;
-	/** Quoted/forwarded HTML a Mailorb composer folded under the message, shown collapsed. */
+	/** Quoted/forwarded HTML a Mailstorm composer folded under the message, shown collapsed. */
 	quotedHtml: string | null;
 	hasQuotedContent: boolean;
 };

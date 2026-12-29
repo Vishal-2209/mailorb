@@ -64,7 +64,7 @@ export async function POST(request: Request) {
 				});
 				const response = NextResponse.json({ options, ceremonyToken });
 				response.headers.set("Cache-Control", "no-store");
-				setCeremonyCookie(response.headers, binding, readCeremonyBindings(request));
+				// Set NextResponse cookies before appending raw Set-Cookie headers so ep_webauthn is not overwritten.
 				if (tenant) {
 					const signedTenant = await signTenantCookie(tenant.id, getMasterSecret(baseEnv));
 					response.cookies.set(TENANT_COOKIE, signedTenant, {
@@ -75,6 +75,7 @@ export async function POST(request: Request) {
 						maxAge: 60 * 10,
 					});
 				}
+				setCeremonyCookie(response.headers, binding, readCeremonyBindings(request));
 				return response;
 			}
 

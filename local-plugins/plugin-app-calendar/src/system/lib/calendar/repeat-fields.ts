@@ -3,7 +3,7 @@ import { DEFAULT_REPEAT_DAYS, normalizeCalendarRepeat, normalizeCalendarRepeatDa
 import type { CalendarRepeat } from "@mailorb/plugin-sdk/host/lib/calendar/types";
 
 /**
- * A calendar row keeps its repeat in two forms: the repeat_* columns for what Mailorb's editor can express, and `rrule`
+ * A calendar row keeps its repeat in two forms: the repeat_* columns for what Mailstorm's editor can express, and `rrule`
  * for anything else. The invariant every writer must keep: `repeat = "custom"` exactly when `rrule` is set, and a custom
  * row has no legacy columns (its end lives in the rule's UNTIL). The helpers below are the only place the update paths
  * decide this.

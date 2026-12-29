@@ -20,4 +20,5 @@ export type SelectProps = Omit<
   valuePrefix?: React.ReactNode;
   /** No box: the value reads as plain text, right-aligned, with a chevron. For a setting row whose label sits on the left. */
   plain?: boolean;
+  density?: "default" | "compact";
 };

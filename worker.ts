@@ -63,8 +63,8 @@ export default {
 			const { user, sessionId } = auth;
 			const hub = env.REALTIME.getByName(user.id);
 			const hubRequest = new Request("https://mailstorm-realtime/connect", request);
-			hubRequest.headers.set("X-Mailorb-Realtime-User", user.id);
-			hubRequest.headers.set("X-Mailorb-Realtime-Session", sessionId);
+			hubRequest.headers.set("X-Mailstorm-Realtime-User", user.id);
+			hubRequest.headers.set("X-Mailstorm-Realtime-Session", sessionId);
 			return hub.fetch(hubRequest);
 		}
 

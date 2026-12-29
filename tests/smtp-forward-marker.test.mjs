@@ -14,7 +14,7 @@ after(() => rmSync(directory, { recursive: true, force: true }));
 // Intake asks for one forward with the loop-guard marker, as a forward rule does.
 const mocks = {
 	"@/lib/email/intake": `export async function intakeIncomingMail(env, input, actions) {
-		await actions.forward("other@one.test", { "X-Mailorb-Forwarded": "v1.marker" });
+		await actions.forward("other@one.test", { "X-Mailstorm-Forwarded": "v1.marker" });
 		return { action: "forward", forwardedTo: "other@one.test" };
 	}`,
 	"@/lib/email/inbound-attachments": "export async function inboundAttachmentLimitReasonFromRaw() { return null; }",
@@ -66,7 +66,7 @@ test("prependHeaders puts the headers on top and keeps them on one line", () => 
 	const raw = Buffer.from("Subject: hi\r\n\r\nbody\r\n");
 	assert.equal(prependHeaders(raw, {}), raw);
 	assert.equal(
-		prependHeaders(raw, { "X-Mailorb-Forwarded": "v1.a\r\nBcc: x@evil.test" }).toString("latin1"),
-		"X-Mailorb-Forwarded: v1.a Bcc: x@evil.test\r\nSubject: hi\r\n\r\nbody\r\n",
+		prependHeaders(raw, { "X-Mailstorm-Forwarded": "v1.a\r\nBcc: x@evil.test" }).toString("latin1"),
+		"X-Mailstorm-Forwarded: v1.a Bcc: x@evil.test\r\nSubject: hi\r\n\r\nbody\r\n",
 	);
 });

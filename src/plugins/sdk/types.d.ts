@@ -1,5 +1,5 @@
 /*
- * The whole contract between Mailorb and a plugin. Plugins import types from here, never from core,
+ * The whole contract between Mailstorm and a plugin. Plugins import types from here, never from core,
  * so a core refactor does not break them.
  */
 
@@ -215,7 +215,7 @@ export type AccountEventInput = {
 	/** `user.transferred`: the display name of the account the data came from, and who receives it. */
 	fromName?: string;
 	toUserId?: string;
-	/** The system environment. Only apps shipped with Mailorb receive it; the type is left open on purpose. */
+	/** The system environment. Only apps shipped with Mailstorm receive it; the type is left open on purpose. */
 	env: unknown;
 };
 
@@ -311,7 +311,7 @@ export type CalendarServiceV1 = {
 
 /** Quick and read only: every app's count runs when the launcher opens. Zero shows no badge. */
 export type AppBadge = (ctx: {
-	/** The system environment. Only apps shipped with Mailorb receive it; the type is left open on purpose. */
+	/** The system environment. Only apps shipped with Mailstorm receive it; the type is left open on purpose. */
 	env: unknown;
 	user: { id: string; email: string; role: string };
 }) => Promise<number>;
@@ -330,6 +330,8 @@ export type MailAccountsEntry = {
 };
 
 export type PluginRegisters = {
+	/** Activity types registered by an app or plugin. */
+	activities?: readonly { type: string; label: string; description?: string }[];
 	/** Outside mail accounts. */
 	"mail.accounts"?: MailAccountsEntry;
 	/** The system's setup checks, shown on Admin -> System. */
@@ -353,7 +355,7 @@ export type PluginRegisters = {
 export type RegisterName = keyof PluginRegisters;
 
 /**
- * A database library. The five libraries and their executors that ship with Mailorb need only `load`. A connector
+ * A database library. The five libraries and their executors that ship with Mailstorm need only `load`. A connector
  * plugin for another library also gives `open`, which turns what `load` returned into a `SqlExecutor`: the one thing a
  * driver provides (run a statement with parameters, return rows). The executor's `dialect` must be the dialect the
  * address says (`postgres://` PostgreSQL, `mysql://` MySQL, `libsql://` or `file:` SQLite) or `MAILSTORM_DB_DIALECT`.

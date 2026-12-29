@@ -29,5 +29,5 @@ export type PluginIndexEntry = {
 	app: PluginIndexApp | null;
 };
 
-/** The list as Mailorb has it: from GitHub now, or the last good copy when GitHub could not be reached. */
+/** The list as Mailstorm has it: from GitHub now, or the last good copy when GitHub could not be reached. */
 export type PluginLibrary = { entries: Map<string, PluginIndexEntry>; checkedAt: string | null; /** The copy is older than an hour because the list could not be read. */ stale: boolean };
