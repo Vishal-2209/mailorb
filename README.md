@@ -1,4 +1,4 @@
-<img src="public/icon-192.png" alt="Mailorb" width="84" />
+<img src="public/brand/orb-suite-icon-dark.webp" alt="Mailorb" width="84" />
 
 # Mailorb: Orb Suite
 
