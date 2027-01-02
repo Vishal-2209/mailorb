@@ -1,8 +1,8 @@
-<img src="public/brand/orb-suite-icon-dark.webp" alt="Mailorb" width="84" />
+<img src="public/brand/orb-suite-icon-dark.webp" alt="Orb Suite" width="84" />
 
-# Mailorb: Orb Suite
+# Orb Suite
 
-**Mailorb** is the open-source, self-hosted alternative to Google Workspace by **VA7** ([orb.va7.dev](https://orb.va7.dev)). Deploy it on Vercel, Cloudflare Workers, or Docker with your own PostgreSQL / Supabase / D1 / MySQL database, object storage, and custom domains.
+**Orb Suite** is the open-source, self-hosted alternative to Google Workspace by **VA7** ([orb.va7.dev](https://orb.va7.dev)). Deploy it on Vercel, Cloudflare Workers, or Docker with your own PostgreSQL / Supabase / D1 / MySQL database, object storage, and custom domains.
 
 ## Included Orb Suite Apps (10 Apps)
 
@@ -23,7 +23,7 @@
 - **Databases:** PostgreSQL, Supabase, Neon, Cloudflare D1, MySQL
 - **Email Providers:** Cloudflare Email Routing, Resend, Amazon SES, SMTP, IMAP
 - **Object Storage:** AWS S3, Cloudflare R2, Backblaze B2, Supabase Storage, Vercel Blob
-- **Mobile:** Companion Android client ([mailorb-android](https://github.com/Vishal-2209/mailorb-android))
+- **Mobile:** Companion Android client
 
 ## Development
 
